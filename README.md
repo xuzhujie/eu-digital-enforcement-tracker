@@ -19,7 +19,7 @@ npm run dev
 
 仓库内置三条 Actions 工作流：
 
-- `.github/workflows/ci.yml`：push、PR 或手动触发，运行导入、校验、回归测试和生产构建。
+- `.github/workflows/ci.yml`：PR 或手动触发，运行导入、校验、回归测试和生产构建。
 - `.github/workflows/update-dashboard.yml`：每周定时或手动读取 10 个公开来源仓库，先比较入口指纹和语义差异；无变化时跳过依赖安装、测试、构建和 PR，变化时才创建 `automation/enforcement-snapshot` Pull Request；私有 GDPR workbook 永不进入公开 Actions。
 - `.github/workflows/pages.yml`：主分支合并后构建并部署 GitHub Pages；预期地址为 `https://xuzhujie.github.io/eu-digital-enforcement-tracker/`。
 
