@@ -1,0 +1,141 @@
+{
+  "records": {
+    "sources": {
+      "dga": { "scope": { "zh": "成员国 DGA 主管机关、登记册、formal notice / reasoned opinion 和实施时间线", "en": "National DGA authorities, registers, formal notices, reasoned opinions and implementation timelines" }, "coverageClass": { "zh": "现有来源覆盖", "en": "Existing-source coverage" }, "note": { "zh": "不是 DMA/DSA 式罚款库；未核验到公开个案罚款。", "en": "Not a DMA/DSA-style fine tracker; no verified public company fine found." } },
+      "dora": { "scope": { "zh": "金融部门 ICT 风险、关键 ICT 第三方供应链、监督入口和待复核事项", "en": "Financial-sector ICT risk, critical ICT third-party supply chains, oversight entry points and review items" }, "coverageClass": { "zh": "现有来源覆盖", "en": "Existing-source coverage" }, "note": { "zh": "公开材料以监督/政策记录为主，不能把 ICT 风险提示当作已罚案件。", "en": "Public material is mainly oversight and policy records; ICT risk signals are not fines." } },
+      "nis2": { "scope": { "zh": "NIS2 成员国实施程序、主管机关、CSIRT、欧委会通知和理由意见", "en": "NIS2 transposition procedures, competent authorities, CSIRTs, Commission notices and reasoned opinions" }, "coverageClass": { "zh": "现有来源覆盖", "en": "Existing-source coverage" }, "note": { "zh": "转置程序不计为企业罚款或正式执法案件。", "en": "Transposition procedures are not counted as company fines or formal enforcement cases." } },
+      "cpc": { "scope": { "zh": "欧盟消费者保护协调机制、成员国行动和公开决定", "en": "EU consumer-protection coordination, Member State actions and public decisions" }, "coverageClass": { "zh": "现有来源覆盖", "en": "Existing-source coverage" }, "note": { "zh": "同一 CPC 行动只按案件计一次，不按多个消费者法源重复计数。", "en": "One CPC action is counted once, not once per consumer-law label." } },
+      "ai-act": { "scope": { "zh": "AI Act 监管框架、AI Office 事项、成员国主管机关和公开实施记录", "en": "AI Act framework, AI Office matters, Member State authorities and public implementation records" }, "coverageClass": { "zh": "有监管依据但暂无核实案件", "en": "Regulatory basis; no verified public case" }, "note": { "zh": "信息请求/严重事件复核不升级为违法认定、整改或罚款。", "en": "Information requests and serious-incident reviews are not upgraded into violations, remedies or fines." } },
+      "dma": { "scope": { "zh": "DMA 罚款决定、在办程序、守门人服务和整改事件", "en": "DMA fine decisions, open procedures, gatekeeper services and remediation events" }, "coverageClass": { "zh": "来源滞后", "en": "Source stale" }, "note": { "zh": "本地目录无 .git；当前快照按最近成功时间标为过期。", "en": "The local directory has no .git; the snapshot is marked stale at its last successful update." } },
+      "dsa": { "scope": { "zh": "欧委会 DSA 程序、决定、DSC、平台与 CJEU/法院关联证据", "en": "Commission DSA procedures, decisions, DSCs, platforms and CJEU/court evidence" }, "coverageClass": { "zh": "现有来源覆盖", "en": "Existing-source coverage" }, "note": { "zh": "X 的整改是原案事件；Grok 作为独立程序，不并入 X 罚款。", "en": "X remediation remains an event on the original case; Grok is a separate procedure." } },
+      "eprivacy": { "scope": { "zh": "cookie、终端访问、App SDK、电子邮件/SMS 电子营销和国家实施法执法", "en": "Cookies, terminal access, app SDKs, email/SMS marketing and national implementing-law enforcement" }, "coverageClass": { "zh": "现有来源覆盖", "en": "Existing-source coverage" }, "note": { "zh": "Solocal 的 GDPR/CPCE 联合金额未分摊，只计一次。", "en": "Solocal's GDPR/CPCE joint amount is unallocated and counted once." } },
+      "data-act": { "scope": { "zh": "Data Act 国家实施、Data Coordinator/主管机关、投诉路由和公开执法候选", "en": "Data Act national implementation, Data Coordinators, complaint routes and public-enforcement candidates" }, "coverageClass": { "zh": "有监管依据但暂无核实案件", "en": "Regulatory basis; no verified public case" }, "note": { "zh": "国家法规/投诉入口不等于公开执法案件。", "en": "National rules and complaint routes do not equal public enforcement cases." } },
+      "cra": { "scope": { "zh": "GPSR/Safety Gate 风险通报、召回、下架/禁售和产品登记", "en": "GPSR/Safety Gate risk alerts, recalls, takedowns/bans and product records" }, "coverageClass": { "zh": "现有来源覆盖", "en": "Existing-source coverage" }, "note": { "zh": "Safety Gate 记录独立显示；不推断 CRA 产品级执法案件。", "en": "Safety Gate records are shown separately; they do not imply CRA product-enforcement cases." } },
+      "gdpr-fine-summary": { "scope": { "zh": "私有 GDPR Fine Summary 逐行索引（不发布）与独立官方决定", "en": "Private GDPR Fine Summary row index (not published) and independently verified official decisions" }, "coverageClass": { "zh": "私有输入不发布；独立官方决定单独核实", "en": "Private input excluded; official decisions verified separately" }, "note": { "zh": "固定 commit 的私有 xlsx 只在授权本地路径核对；公开构建、搜索、统计、下载和 CI 不读取或发布该表及其派生数据。", "en": "The fixed-commit private workbook is checked only from an authorized local path; public builds, search, statistics, downloads and CI do not read or publish the table or derived data." } }
+    },
+    "authorities": {
+      "ec": { "name": { "zh": "欧盟委员会", "en": "European Commission" }, "role": { "zh": "欧盟执法 / 协调", "en": "Union enforcement / coordination" } },
+      "cnil": { "role": { "zh": "数据保护 / ePrivacy 实施机关", "en": "Data protection / ePrivacy implementing authority" } },
+      "bfdi": { "name": { "zh": "德国联邦数据保护与信息自由专员（BfDI）", "en": "Federal Commissioner for Data Protection and Freedom of Information (BfDI)" }, "role": { "zh": "联邦数据保护机关 / 独立官方决定", "en": "Federal data protection authority / independent official decision" } },
+      "dgccrf": { "role": { "zh": "消费者保护机关", "en": "Consumer protection authority" } },
+      "de-bsi": { "role": { "zh": "网络安全监管 / CSIRT", "en": "Cybersecurity supervision / CSIRT" } },
+      "de-bnetza": { "role": { "zh": "Data Act 协调员 / 数字监管机关", "en": "Data Act coordinator / digital regulator" } },
+      "eba-esa": { "role": { "zh": "DORA 监督", "en": "DORA oversight" } },
+      "ai-office": { "name": { "zh": "欧洲人工智能办公室", "en": "European AI Office" }, "role": { "zh": "AI Act 实施与监督", "en": "AI Act implementation and supervision" } },
+      "cpc-network": { "role": { "zh": "消费者保护协调", "en": "Consumer protection coordination" } },
+      "safety-gate": { "name": { "zh": "欧盟委员会 Safety Gate", "en": "European Commission Safety Gate" }, "role": { "zh": "产品安全风险通报登记册", "en": "Product safety alert register" } }
+    },
+    "entities": {
+      "one-and-one": { "legalName": { "zh": "1&1 Telecom GmbH", "en": "1&1 Telecom GmbH" }, "brand": { "zh": "1&1", "en": "1&1" } }
+    },
+    "legalBases": {
+      "dma-6-5": { "label": { "zh": "《数字市场法》", "en": "Digital Markets Act" } },
+      "dma-5-4": { "label": { "zh": "《数字市场法》", "en": "Digital Markets Act" } },
+      "dma-6-11": { "label": { "zh": "《数字市场法》", "en": "Digital Markets Act" } },
+      "dsa-art-25-40": { "label": { "zh": "《数字服务法》", "en": "Digital Services Act" } },
+      "gdpr-art-5-32": { "label": { "zh": "《通用数据保护条例》", "en": "General Data Protection Regulation" } },
+      "gdpr-art-32-83": { "label": { "zh": "《通用数据保护条例》", "en": "General Data Protection Regulation" } },
+      "gdpr-art-7": { "label": { "zh": "《通用数据保护条例》", "en": "General Data Protection Regulation" } },
+      "eprivacy-fr": { "label": { "zh": "法国 ePrivacy 实施法", "en": "French ePrivacy implementing law" } },
+      "ucpd": { "label": { "zh": "《不正当商业行为指令》", "en": "Unfair Commercial Practices Directive" } },
+      "crd": { "label": { "zh": "《消费者权利指令》", "en": "Consumer Rights Directive" } },
+      "price-indication": { "label": { "zh": "《价格标示指令》", "en": "Price Indication Directive" } },
+      "dga-implementation": { "label": { "zh": "《数据治理法》", "en": "Data Governance Act" } },
+      "dora-oversight": { "label": { "zh": "《数字运营韧性法》", "en": "Digital Operational Resilience Act" } },
+      "nis2-implementation": { "label": { "zh": "NIS2 指令", "en": "NIS2 Directive" } },
+      "ai-act-framework": { "label": { "zh": "《人工智能法》", "en": "Artificial Intelligence Act" } },
+      "data-act-framework": { "label": { "zh": "《数据法》", "en": "Data Act" } }
+    },
+    "cases": {
+      "dma-google-search": { "title": { "zh": "Google Search 自我优待案", "en": "Google Search self-preferencing case" }, "summary": { "zh": "欧委会认定 Google Search 在排名、索引与抓取中自我优待，并作出 €460m 罚款决定。", "en": "The Commission found self-preferencing by Google Search in ranking, indexing and crawling, and issued a €460m fine decision." }, "identityNote": { "zh": "监管机构 + DMA.100193；与 Google Play 为同一新闻公告下的另一项决定，案件仍独立。", "en": "Authority + DMA.100193; a separate decision in the same Google announcement as Google Play." } },
+      "dma-google-play": { "title": { "zh": "Google Play 反引导限制案", "en": "Google Play anti-steering restrictions case" }, "summary": { "zh": "欧委会认定 Google Play 限制开发者向用户告知商店外更便宜渠道，并作出 €430m 罚款决定。", "en": "The Commission found that Google Play restricted developers from telling users about cheaper channels outside the store, and issued a €430m fine decision." }, "identityNote": { "zh": "监管机构 + DMA.100075；与 Google Search 同日公告但不是同一案件。", "en": "Authority + DMA.100075; announced the same day as Google Search, but not the same case." } },
+      "dsa-x-fine": { "title": { "zh": "X：透明度、广告库与研究者访问", "en": "X: transparency, ad repository and researcher access" }, "summary": { "zh": "欧委会作出 DSA €120m 罚款决定；后续整改作为原案事件保留，不新增罚款。", "en": "The Commission issued a €120m DSA fine decision; later remediation remains an event on the original case and adds no fine." }, "identityNote": { "zh": "无公开案号，使用 DSA 源仓库 rawRecordId ec-x-2023 作为稳定内部身份。", "en": "No public case number; the stable internal identity is the DSA source rawRecordId ec-x-2023." } },
+      "eprivacy-solocal": { "title": { "zh": "Solocal Marketing Services｜数据经纪与电子营销", "en": "Solocal Marketing Services | data brokerage and electronic marketing" }, "summary": { "zh": "CNIL 对 Solocal 作出 €900,000 联合依据罚款；CPCE Article L.34-5 与 GDPR Article 7 的金额未分摊。", "en": "CNIL issued a €900,000 joint-basis fine against Solocal; the amount is not allocated between CPCE Article L.34-5 and GDPR Article 7." }, "identityNote": { "zh": "监管机构 + SAN-2025-001；跨 GDPR/ePrivacy 只保留一个联合罚款，不按法律标签复制。", "en": "Authority + SAN-2025-001; one joint GDPR/ePrivacy penalty is retained rather than duplicated by legal label." } },
+      "gdpr-1and1-telecom": { "title": { "zh": "1&1 Telecom 客户身份认证案", "en": "1&1 Telecom customer-authentication case" }, "summary": { "zh": "BfDI 于 2019-11-27 作出 €9,550,000 罚款；波恩地方法院于 2020-11-11 将同一处罚链调减为 €900,000，判决已生效。", "en": "BfDI imposed a €9,550,000 fine on 2019-11-27; the Bonn Regional Court reduced the same penalty chain to €900,000 on 2020-11-11, and the judgment is final." }, "identityNote": { "zh": "监管机构 + 29 OWi 1/20；初始决定与法院有效金额不相加。", "en": "Authority + 29 OWi 1/20; the initial decision and court-effective amount are not added." } },
+      "cpc-shein-france": { "title": { "zh": "SHEIN 价格减免与环境宣称", "en": "SHEIN price reductions and environmental claims" }, "summary": { "zh": "成员国主管机关公开 €40m 交易罚款；CPC 协调行动与成员国实际决定分开登记。", "en": "A Member State authority published a €40m consumer fine; the CPC coordination action and the national decision are recorded separately." }, "identityNote": { "zh": "成员国主管机关 + source rawRecordId；不因 CPC/法源多个标签重复计数。", "en": "Member State authority + source rawRecordId; CPC and multiple legal labels do not create duplicate counts." } }
+    },
+    "procedures": {
+      "dma-100209": { "title": { "zh": "Google DMA Article 6(11) 独立程序", "en": "Independent Google DMA Article 6(11) procedure" }, "summary": { "zh": "独立于同日 Google €890m 决定的 DMA 程序，当前没有已作出罚款金额。", "en": "A DMA procedure independent of Google's same-day €890m decisions; no fine has been issued." } },
+      "dsa-grok-procedure": { "title": { "zh": "Grok 独立 DSA 程序", "en": "Independent Grok DSA procedure" }, "summary": { "zh": "Grok 作为独立 DSA 事项登记，不并入 X 的 €120m 决定。", "en": "Grok is registered as a separate DSA matter and is not merged into X's €120m decision." } },
+      "dga-germany-formal-notice": { "title": { "zh": "DGA 主管机关 formal notice / reasoned opinion", "en": "DGA authority formal notice / reasoned opinion" }, "summary": { "zh": "欧委会公开 DGA 主管机关指定/授权程序；这是成员国实施程序，不是企业罚款案件。", "en": "The Commission published a DGA authority designation/authorization procedure; this is Member State implementation, not a company fine case." } },
+      "dora-ict-supply-chain": { "title": { "zh": "DORA 关键 ICT 第三方供应链监督", "en": "DORA oversight of critical ICT third-party supply chains" }, "summary": { "zh": "EBA/ESA 监督入口与关键 ICT 供应链韧性事项；不推断罚款或企业违规结论。", "en": "EBA/ESA oversight entry points and critical ICT supply-chain resilience; no fine or company violation is inferred." } },
+      "nis2-germany-transposition": { "title": { "zh": "NIS2 德国实施 / 主管机关路径", "en": "NIS2 Germany implementation / authority pathway" }, "summary": { "zh": "记录国家转置和监督路径；没有经核验的公开企业罚款案例。", "en": "Records national transposition and supervision pathways; no verified public company fine case was found." } },
+      "ai-act-frontier-review": { "title": { "zh": "AI Office frontier-model 信息请求 / 严重事件复核", "en": "AI Office frontier-model information request / serious-incident review" }, "summary": { "zh": "AI Office 的公开记录是信息请求/严重事件复核，尚无违法认定、整改或罚款。", "en": "The public AI Office record is an information request/serious-incident review, with no violation finding, remedy or fine." } },
+      "data-act-germany-authority": { "title": { "zh": "Data Act 主管机关与投诉入口", "en": "Data Act authority and complaint route" }, "summary": { "zh": "记录 BNetzA Data Act 监管与投诉路由；不将法规/投诉入口算作公开案件。", "en": "Records the BNetzA Data Act regulator and complaint route; rules and complaint entry points are not counted as public cases." } }
+    },
+    "decisions": {
+      "decision-dma-google-search": { "label": { "zh": "Google Search €460m 决定", "en": "Google Search €460m decision" } },
+      "decision-dma-google-play": { "label": { "zh": "Google Play €430m 决定", "en": "Google Play €430m decision" } },
+      "decision-dsa-x": { "label": { "zh": "X €120m DSA 决定", "en": "X €120m DSA decision" } },
+      "decision-solocal": { "label": { "zh": "SAN-2025-001 €900,000 联合罚款", "en": "SAN-2025-001 €900,000 joint fine" } },
+      "decision-1and1-initial": { "label": { "zh": "BfDI €9,550,000 初始决定", "en": "BfDI €9,550,000 initial decision" } },
+      "decision-1and1-court": { "label": { "zh": "波恩地方法院改为 €900,000", "en": "Bonn Regional Court adjusted to €900,000" } },
+      "decision-shein-france": { "label": { "zh": "DGCCRF €40m 决定", "en": "DGCCRF €40m decision" } }
+    },
+    "events": {
+      "event-dma-google-open": { "label": { "zh": "启动 DMA 不合规调查", "en": "DMA non-compliance investigation opened" }, "description": { "zh": "Google Search 与 Google Play 相关 DMA 调查开启。", "en": "DMA investigations concerning Google Search and Google Play opened." } },
+      "event-dma-google-search-decision": { "label": { "zh": "作出 €460m 决定", "en": "€460m decision issued" }, "description": { "zh": "Google Search 自我优待决定。", "en": "Google Search self-preferencing decision." } },
+      "event-dma-google-play-decision": { "label": { "zh": "作出 €430m 决定", "en": "€430m decision issued" }, "description": { "zh": "Google Play 反引导决定。", "en": "Google Play anti-steering decision." } },
+      "event-dma-100209-open": { "label": { "zh": "启动独立 DMA.100209 程序", "en": "Independent DMA.100209 procedure opened" }, "description": { "zh": "Google 网站声誉滥用政策独立程序。", "en": "Independent procedure concerning Google's site-reputation abuse policy." } },
+      "event-dsa-x-proceeding": { "label": { "zh": "DSA 正式程序", "en": "Formal DSA proceeding" }, "description": { "zh": "围绕 X 的透明度、广告库和研究者访问义务。", "en": "X's transparency, ad-repository and researcher-access obligations." } },
+      "event-dsa-x-decision": { "label": { "zh": "€120m 罚款决定", "en": "€120m fine decision" }, "description": { "zh": "DSA 首个公开罚款决定。", "en": "The first public DSA fine decision." } },
+      "event-dsa-x-remedy": { "label": { "zh": "整改跟进", "en": "Remediation follow-up" }, "description": { "zh": "整改动作保留在原案，不产生新罚款。", "en": "Remediation remains on the original case and creates no new fine." } },
+      "event-dsa-grok-rfi": { "label": { "zh": "Grok 独立信息请求/程序", "en": "Independent Grok information request/procedure" }, "description": { "zh": "Grok 事项独立登记。", "en": "Grok matter registered separately." } },
+      "event-solocal-decision": { "label": { "zh": "SAN-2025-001 €900,000 联合罚款", "en": "SAN-2025-001 €900,000 joint fine" }, "description": { "zh": "GDPR 与法国 ePrivacy 实施法依据未分摊。", "en": "The GDPR and French ePrivacy implementing-law bases are not allocated." } },
+      "event-solocal-closure": { "label": { "zh": "后续整改禁令结案", "en": "Follow-up remediation closure" }, "description": { "zh": "后续结案事件不改变原联合金额。", "en": "The follow-up closure does not change the original joint amount." } },
+      "event-1and1-initial": { "label": { "zh": "BfDI 作出 €9,550,000 决定", "en": "BfDI issued €9,550,000 decision" }, "description": { "zh": "BfDI 就电话客服身份认证不足作出初始罚款决定。", "en": "BfDI issued the initial fine for inadequate caller authentication in customer service." } },
+      "event-1and1-court": { "label": { "zh": "法院改为 €900,000", "en": "Court adjusted to €900,000" }, "description": { "zh": "波恩地方法院维持违规结论并将金额调减为 €900,000；判决已生效。", "en": "The Bonn Regional Court upheld the violation and reduced the amount to €900,000; the judgment is final." } },
+      "event-shein-cpc": { "label": { "zh": "CPC 协调行动", "en": "CPC coordinated action" }, "description": { "zh": "围绕价格、压力销售、信息披露与评价/排名展开。", "en": "The action covers pricing, pressure selling, information and reviews/rankings." } },
+      "event-shein-france": { "label": { "zh": "法国 €40m 决定", "en": "French €40m decision" }, "description": { "zh": "实际成员国消费者保护决定。", "en": "The actual Member State consumer-protection decision." } },
+      "event-dga-formal-notice": { "label": { "zh": "DGA formal notice", "en": "DGA formal notice" }, "description": { "zh": "欧委会就主管机关指定/授权发出 formal notice。", "en": "The Commission issued a formal notice on authority designation/authorization." } },
+      "event-dga-reasoned-opinion": { "label": { "zh": "reasoned opinion", "en": "Reasoned opinion" }, "description": { "zh": "成员国实施程序进入 reasoned opinion 阶段。", "en": "The Member State implementation procedure entered the reasoned-opinion stage." } },
+      "event-dora-oversight": { "label": { "zh": "DORA 监督入口更新", "en": "DORA oversight entry updated" }, "description": { "zh": "关键 ICT 第三方供应链监督事项。", "en": "Oversight of critical ICT third-party supply chains." } },
+      "event-nis2-transposition": { "label": { "zh": "NIS2 实施路径更新", "en": "NIS2 implementation pathway updated" }, "description": { "zh": "记录主管机关、CSIRT 与成员国实施状态。", "en": "Competent authorities, CSIRTs and Member State implementation status." } },
+      "event-ai-office-rfi": { "label": { "zh": "AI Office 信息请求 / 严重事件复核", "en": "AI Office information request / serious-incident review" }, "description": { "zh": "官方材料未公开违法认定、整改或罚款。", "en": "Official material does not disclose a violation finding, remedy or fine." } },
+      "event-data-act-authority": { "label": { "zh": "Data Act 监管入口更新", "en": "Data Act regulatory entry updated" }, "description": { "zh": "主管机关与投诉路由登记。", "en": "Competent authority and complaint route registration." } }
+    },
+    "remedies": {
+      "remedy-dsa-x": { "label": { "zh": "X 整改跟进", "en": "X remediation follow-up" } },
+      "remedy-solocal": { "label": { "zh": "Solocal 禁令结案", "en": "Solocal injunction closure" } }
+    },
+    "recalls": {
+      "recall-gpsr-usb-charger": { "product": { "zh": "USB 充电器 / 旅行适配器", "en": "USB charger / travel adapter" }, "category": { "zh": "家用电器", "en": "Electrical appliances" }, "riskType": { "zh": "触电", "en": "Electric shock" } },
+      "alert-gpsr-toy": { "product": { "zh": "联网玩具", "en": "Connected toy" }, "category": { "zh": "玩具", "en": "Toys" }, "riskType": { "zh": "隐私 / 窒息", "en": "Privacy / strangulation" } },
+      "takedown-gpsr-laser": { "product": { "zh": "激光笔", "en": "Laser pointer" }, "category": { "zh": "消费品", "en": "Consumer products" }, "riskType": { "zh": "眼部伤害", "en": "Eye injury" } }
+    },
+    "evidence": {
+      "evidence-dma-google-890": { "title": { "zh": "欧委会：Google €890m DMA 公告", "en": "Commission: Google €890m DMA announcement" }, "excerpt": { "zh": "公告包含两项决定：Google Search €460m 与 Google Play €430m。", "en": "The announcement contains two decisions: Google Search €460m and Google Play €430m." } },
+      "evidence-dma-case-100193": { "title": { "zh": "DMA 案件登记册 · DMA.100193", "en": "DMA case register · DMA.100193" }, "excerpt": { "zh": "Google Search 决定的官方 DMA 案号。", "en": "Official DMA case reference for the Google Search decision." } },
+      "evidence-dma-case-100075": { "title": { "zh": "DMA 案件登记册 · DMA.100075", "en": "DMA case register · DMA.100075" }, "excerpt": { "zh": "Google Play 决定的官方 DMA 案号。", "en": "Official DMA case reference for the Google Play decision." } },
+      "evidence-dma-case-100209": { "title": { "zh": "DMA 案件登记册 · DMA.100209", "en": "DMA case register · DMA.100209" }, "excerpt": { "zh": "保留为独立 DMA 程序，没有罚款金额。", "en": "Independent DMA procedure retained with no fine amount." } },
+      "evidence-dsa-x-fine": { "title": { "zh": "欧委会：依据 DSA 对 X 罚款 €120m", "en": "Commission: X €120m fine under the DSA" }, "excerpt": { "zh": "X DSA 罚款的官方公告；整改仍关联原案。", "en": "Official announcement of the X DSA fine; remediation remains linked to the same case." } },
+      "evidence-dsa-grok": { "title": { "zh": "DSA 来源追踪器 · Grok 程序", "en": "DSA source tracker · Grok procedure" }, "excerpt": { "zh": "Grok 作为独立 DSA 程序保留，不并入 X 的罚款。", "en": "Grok is held as a separate DSA procedure, not rolled into X's fine." } },
+      "evidence-solocal-cnil": { "title": { "zh": "CNIL：对 Solocal 罚款 €900,000", "en": "CNIL: Solocal fined €900,000" }, "excerpt": { "zh": "CNIL 关于 Solocal €900,000 联合罚款的公告。", "en": "CNIL announcement for Solocal's €900,000 combined fine." } },
+      "evidence-solocal-decision": { "title": { "zh": "CNIL SAN-2025-001 决定", "en": "CNIL SAN-2025-001 decision" }, "excerpt": { "zh": "决定确认 CPCE Article L.34-5 与 GDPR Article 7，但没有分摊 €900,000。", "en": "The decision confirms CPCE Article L.34-5 and GDPR Article 7 but does not allocate the €900,000." } },
+      "evidence-solocal-closure": { "title": { "zh": "CNIL Solocal 结案决定", "en": "CNIL Solocal closure decision" }, "excerpt": { "zh": "后续结案不改变原联合金额。", "en": "The follow-up closure does not change the original joint amount." } },
+      "evidence-1and1-bfdi": { "title": { "zh": "BfDI 1&1 Telecom 罚款决定", "en": "BfDI 1&1 Telecom fine notice" }, "excerpt": { "zh": "BfDI 就 Article 32 GDPR 下的客服身份认证不足作出 €9,550,000 初始罚款。", "en": "BfDI imposed an initial €9,550,000 fine for inadequate caller authentication under Article 32 GDPR." } },
+      "evidence-1and1-court": { "title": { "zh": "波恩地方法院 29 OWi 1/20", "en": "Landgericht Bonn 29 OWi 1/20" }, "excerpt": { "zh": "法院判处 €900,000 罚款，并列出 GDPR Articles 32(1), 32(2), 83(1), 83(2) 与 83(4)。", "en": "The court ordered a €900,000 fine and lists Articles 32(1), 32(2), 83(1), 83(2) and 83(4) GDPR." } },
+      "evidence-1and1-finality": { "title": { "zh": "BfDI 2020 年度报告：1&1 判决生效", "en": "BfDI 2020 annual report: 1&1 judgment final" }, "excerpt": { "zh": "BfDI 报告说明波恩判决已经生效，并记录了初始罚款被调减。", "en": "The BfDI report states that the Bonn judgment had become legally final and records the reduction from the original fine." } },
+      "evidence-shein-cpc": { "title": { "zh": "CPC Network SHEIN 行动", "en": "CPC Network SHEIN action" }, "excerpt": { "zh": "CPC 协调涵盖折扣、压力销售、信息披露和评价。", "en": "CPC coordination covers discounts, pressure selling, information and reviews." } },
+      "evidence-shein-france": { "title": { "zh": "DGCCRF SHEIN 决定", "en": "DGCCRF SHEIN decision" }, "excerpt": { "zh": "成员国决定包含 €40m 金额；协调行动不重复计算。", "en": "The Member State decision carries the €40m amount; coordination is not counted again." } },
+      "evidence-dga-notice": { "title": { "zh": "欧委会 DGA 实施通知", "en": "Commission DGA implementation notices" }, "excerpt": { "zh": "成员国实施程序，不是企业罚款案件。", "en": "Member State implementation procedure, not a company enforcement case." } },
+      "evidence-dora-oversight": { "title": { "zh": "EBA DORA 监督", "en": "EBA DORA oversight" }, "excerpt": { "zh": "关键 ICT 第三方供应商监督与数字韧性。", "en": "Supervision of critical ICT third-party providers and digital resilience." } },
+      "evidence-nis2-framework": { "title": { "zh": "NIS2 来源追踪器框架", "en": "NIS2 source tracker framework" }, "excerpt": { "zh": "实施和主管机关覆盖，不是已确认的公开罚款。", "en": "Implementation and authority coverage, not a confirmed public fine." } },
+      "evidence-ai-office": { "title": { "zh": "AI Office 实施与严重事件复核", "en": "AI Office implementation and serious-incident review" }, "excerpt": { "zh": "公开记录没有确认违法、整改或罚款。", "en": "The public record does not establish a violation, remedy or fine." } },
+      "evidence-data-act-authority": { "title": { "zh": "BNetzA Data Act 信息中心", "en": "BNetzA Data Act information hub" }, "excerpt": { "zh": "覆盖主管机关和投诉路由；没有纳入公开案件。", "en": "Authority and complaint-route coverage; no public case promoted." } }
+    },
+    "conflicts": {},
+    "coverageGaps": {
+      "gap-gpsr": { "topic": { "zh": "GPSR / Safety Gate", "en": "GPSR / Safety Gate" }, "scope": { "zh": "EU Safety Gate 周度 XML；风险通报、召回、下架/禁售措施", "en": "EU Safety Gate weekly XML; risk alerts, recalls and takedown/ban measures" }, "note": { "zh": "独立于 CRA 案件视图；Safety Gate 记录不等于 CRA 罚款。", "en": "Separate from the CRA case view; a Safety Gate record is not a CRA fine." } },
+      "gap-red-cybersecurity": { "topic": { "zh": "RED 网络安全", "en": "RED cybersecurity" }, "scope": { "zh": "无线电设备指令网络安全 delegated rules；欧委会与成员国市场监管", "en": "Radio Equipment Directive cybersecurity delegated rules; Commission and national market surveillance" }, "note": { "zh": "先列规则、成员国实施与监管机构，未发现足够公开案件并入 CRA。", "en": "Rules, national implementation and authorities are listed first; not enough public cases were found to merge into CRA." } },
+      "gap-eaa": { "topic": { "zh": "欧洲无障碍法", "en": "European Accessibility Act" }, "scope": { "zh": "2019/882 指令；成员国市场监管和投诉路径", "en": "Directive (EU) 2019/882; national market surveillance and complaint routes" }, "note": { "zh": "成员国实施与主管机关可查，但首版未发现稳定公开处罚案件。", "en": "Member State implementation and authorities are traceable, but no stable public penalty cases were found." } },
+      "gap-digital-antitrust": { "topic": { "zh": "数字反垄断", "en": "Digital antitrust" }, "scope": { "zh": "欧委会与成员国竞争机关；保留 DMA 交叉链接", "en": "Commission and national competition authorities; DMA cross-links retained" }, "note": { "zh": "作为相邻制度候选，法律依据和案号明确前不并入 DMA。", "en": "A neighboring-system candidate; not merged into DMA without a clear legal basis and case number." } },
+      "gap-batteries": { "topic": { "zh": "电池法规", "en": "Batteries Regulation" }, "scope": { "zh": "电池法规市场监管与产品处罚", "en": "Battery Regulation market surveillance and product penalties" }, "note": { "zh": "与数字执法业务的直接相关性低于 RED/EAA，暂不纳入。", "en": "Less directly relevant than RED/EAA for this product; deferred." } },
+      "gap-machinery": { "topic": { "zh": "机械法规", "en": "Machinery Regulation" }, "scope": { "zh": "机械法规市场监管", "en": "Machinery Regulation market surveillance" }, "note": { "zh": "作为产品安全相邻规则候选，不与 CRA/GPSR 合并。", "en": "A product-safety adjacent candidate; not merged with CRA/GPSR." } },
+      "gap-political-ads": { "topic": { "zh": "政治广告", "en": "Political advertising" }, "scope": { "zh": "2024/900 号法规、成员国主管机关与平台案件", "en": "Regulation (EU) 2024/900, national authorities and platform cases" }, "note": { "zh": "公开执法案例仍需逐案核验，不能由罚款条款推断已罚。", "en": "Public enforcement cases still require case-by-case verification; penalty provisions do not prove fines exist." } },
+      "gap-terrorist-content": { "topic": { "zh": "在线恐怖主义内容", "en": "Online terrorist content" }, "scope": { "zh": "2021/784 号法规与主管机关执法", "en": "Regulation (EU) 2021/784 and competent-authority enforcement" }, "note": { "zh": "与 DSA 内容治理相邻，但法律依据独立，后续单独建源。", "en": "Adjacent to DSA content governance, but legally distinct and planned as a separate source." } },
+      "gap-p2b": { "topic": { "zh": "P2B", "en": "P2B" }, "scope": { "zh": "平台对企业条例；区分废止提案与现行规则", "en": "Platform-to-business Regulation; distinguish repeal proposal from live rule" }, "note": { "zh": "废止提案与已生效规则分开，不把提案状态写成执法决定。", "en": "Keep the repeal proposal separate from the live rule; do not turn proposal status into an enforcement decision." } },
+      "gap-pld": { "topic": { "zh": "PLD 民事赔偿", "en": "PLD civil compensation" }, "scope": { "zh": "产品责任指令民事赔偿，不是行政罚款", "en": "Product Liability Directive civil compensation, not administrative fines" }, "note": { "zh": "另列民事赔偿，不能并入行政处罚统计。", "en": "Keep civil compensation separate; do not include it in administrative penalty totals." } }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+
+const root = new URL('..', import.meta.url)
+const read = (relativePath) => fs.readFileSync(new URL(relativePath, root), 'utf8')
+
+test('dashboard automation is bounded and does not rebuild no-op snapshots', () => {
+  const update = read('.github/workflows/update-dashboard.yml')
+  const ci = read('.github/workflows/ci.yml')
+
+  assert.match(update, /cron:\s*['"]17 3 \* \* 1['"]/, 'snapshot updates should run weekly')
+  assert.match(update, /concurrency:/, 'duplicate updates need a concurrency group')
+  assert.match(update, /group:\s*enforcement-snapshot-update/, 'duplicate updates need a stable group')
+  assert.match(update, /cancel-in-progress:\s*false/, 'duplicate updates must queue behind one run')
+  assert.match(update, /timeout-minutes:\s*20/, 'source refreshes need a hard runtime cap')
+  assert.match(update, /id:\s*change/, 'the workflow must classify semantic changes before installing dependencies')
+  assert.match(update, /if:\s*steps\.change\.outputs\.changed == 'true'/, 'expensive validation and PR creation must be skipped for no-op runs')
+  assert.doesNotMatch(update, /\* \* 1-5/, 'the old weekday schedule must be removed')
+  assert.doesNotMatch(ci, /^\s*push:\s*$/m, 'post-merge CI should not duplicate the Pages build')
+})
+
+test('GDPR online update policy keeps private raw data outside the public build', () => {
+  const policy = read('docs/gdpr-online-update.md')
+  assert.match(policy, /private-only/i)
+  assert.match(policy, /fixed commit/i)
+  assert.match(policy, /license|许可/i)
+  assert.match(policy, /public build|公开构建/i)
+  assert.match(policy, /human|人工|review|审核/i)
+  assert.match(policy, /secret|凭证/i)
+})

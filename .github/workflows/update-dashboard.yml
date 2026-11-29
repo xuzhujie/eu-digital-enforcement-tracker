@@ -1,0 +1,183 @@
+name: Update enforcement snapshot
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Weekly refresh is enough for the evidence-first MVP. Use workflow_dispatch
+    # for a source-specific urgent refresh after reviewing the source change.
+    - cron: '17 3 * * 1'
+
+concurrency:
+  group: enforcement-snapshot-update
+  # Do not waste minutes cancelling a refresh that already checked out sources.
+  # GitHub keeps at most one running and one pending run for this group.
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout dashboard
+        uses: actions/checkout@v4
+
+      - name: Checkout DGA source
+        uses: actions/checkout@v4
+        with:
+          repository: xuzhujie/DGA-enforcement-tracker
+          path: sources/dga
+          fetch-depth: 1
+
+      - name: Checkout DORA source
+        uses: actions/checkout@v4
+        with:
+          repository: xuzhujie/DORA-enforcement-tracker
+          path: sources/dora
+          fetch-depth: 1
+
+      - name: Checkout NIS2 source
+        uses: actions/checkout@v4
+        with:
+          repository: xuzhujie/NIS2-enforcement-tracker
+          path: sources/nis2
+          fetch-depth: 1
+
+      - name: Checkout CPC source
+        uses: actions/checkout@v4
+        with:
+          repository: xuzhujie/CPC-enforcement-tracker
+          path: sources/cpc
+          fetch-depth: 1
+
+      - name: Checkout AI Act source
+        uses: actions/checkout@v4
+        with:
+          repository: xuzhujie/ai-act-enforcement-tracker
+          path: sources/ai-act
+          fetch-depth: 1
+
+      - name: Checkout DMA source
+        uses: actions/checkout@v4
+        with:
+          repository: xuzhujie/dma-enforcement-tracker
+          path: sources/dma
+          fetch-depth: 1
+
+      - name: Checkout DSA source
+        uses: actions/checkout@v4
+        with:
+          repository: xuzhujie/dsa-enforcement-tracker
+          path: sources/dsa
+          fetch-depth: 1
+
+      - name: Checkout ePrivacy source
+        uses: actions/checkout@v4
+        with:
+          repository: xuzhujie/ePrivacy-enforcement-Tracker
+          path: sources/eprivacy
+          fetch-depth: 1
+
+      - name: Checkout Data Act source
+        uses: actions/checkout@v4
+        with:
+          repository: xuzhujie/DataAct-enforcement-tracker
+          path: sources/data-act
+          fetch-depth: 1
+
+      - name: Checkout CRA source
+        uses: actions/checkout@v4
+        with:
+          repository: xuzhujie/CRA-enforcement-tracker
+          path: sources/cra
+          fetch-depth: 1
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Import and stage source fingerprints
+        env:
+          SOURCE_ROOT: sources
+        run: npm run import
+
+      - name: Classify source change
+        id: change
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs'
+          import { execFileSync } from 'node:child_process'
+
+          const diff = JSON.parse(fs.readFileSync('data/staging/diff.json', 'utf8'))
+          const semanticChanged = [
+            diff.added,
+            diff.modified,
+            diff.suspectedDeleted,
+            diff.amountChanges,
+            diff.conflicts,
+          ].some((value) => value > 0)
+
+          let fingerprintChanged = false
+          try {
+            execFileSync('git', ['diff', '--quiet', '--', 'data/staging/adapter-checks.json'])
+          } catch {
+            fingerprintChanged = true
+          }
+
+          const changed = semanticChanged || fingerprintChanged
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changed}\n`)
+          console.log(JSON.stringify({ changed, semanticChanged, fingerprintChanged, diff }))
+
+          if (!changed) {
+            execFileSync('git', [
+              'restore', '--source=HEAD', '--',
+              'public/data/current-snapshot.json',
+              'data/staging',
+              'data/snapshots',
+            ])
+          }
+          NODE
+
+      - name: Install dependencies
+        if: steps.change.outputs.changed == 'true'
+        run: npm ci
+
+      - name: Validate data contract
+        if: steps.change.outputs.changed == 'true'
+        run: npm run validate
+
+      - name: Run regression tests
+        if: steps.change.outputs.changed == 'true'
+        run: npm test
+
+      - name: Build production bundle
+        if: steps.change.outputs.changed == 'true'
+        run: npm run build
+
+      - name: Open update pull request
+        if: steps.change.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: 'chore(data): refresh enforcement snapshot'
+          title: 'chore(data): refresh enforcement snapshot'
+          body: |
+            Automated source refresh.
+
+            - Runs the read-only adapter checks for the ten public source checkouts; the private GDPR workbook is intentionally excluded.
+            - The GDPR source remains in the manifest as a blocked private input and is verified only with the local `npm run verify:gdpr-private` command.
+            - Includes staging diff, validation, regression tests and production build results.
+            - Review suspected deletions, amount changes and open conflicts before merging.
+          branch: automation/enforcement-snapshot
+          delete-branch: true
+          add-paths: |
+            public/data/current-snapshot.json
+            data/staging/
+            data/snapshots/last-success.json
+            data/snapshots/last-attempt.json

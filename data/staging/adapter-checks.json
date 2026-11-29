@@ -1,0 +1,222 @@
+[
+  {
+    "sourceId": "dga",
+    "adapter": "read-only-entry-fingerprint",
+    "checkout": "../DGA-enforcement-tracker",
+    "ok": true,
+    "entries": [
+      {
+        "path": "src/data/registry.ts",
+        "exists": true,
+        "bytes": 31136,
+        "sha256": "2bc45854f6e9f88e402d18fb4a88644b00533a40f20ebde09c36f59eec8aded1"
+      }
+    ],
+    "contentHash": "462a30a67f1aa185977830f7869f0a7550f2d97d7599d33603afb479e8bd0e88"
+  },
+  {
+    "sourceId": "dora",
+    "adapter": "read-only-entry-fingerprint",
+    "checkout": "../DORA-enforcement-tracker",
+    "ok": true,
+    "entries": [
+      {
+        "path": "src/data.js",
+        "exists": true,
+        "bytes": 19682,
+        "sha256": "4165c2ecd2049042b18236c9099add94cb9d9f4cb205fa0051c060d1dd987f40"
+      },
+      {
+        "path": "public/data/records.json",
+        "exists": true,
+        "bytes": 10773,
+        "sha256": "70bda50a7c436eff141e7cff7dfebeda1693066469b796c02bdb5477a166030b"
+      }
+    ],
+    "contentHash": "08e841b72a2885e5f80e10be1c4fe52ebd22ab6e82a465531adaa71554c786c1"
+  },
+  {
+    "sourceId": "nis2",
+    "adapter": "read-only-entry-fingerprint",
+    "checkout": "../NIS2-enforcement-tracker",
+    "ok": true,
+    "entries": [
+      {
+        "path": "src/data/nis2.ts",
+        "exists": true,
+        "bytes": 17734,
+        "sha256": "b95d11dd3103195ff7405e544e8f110eca656966c4fdd991dc77f954d1587fe6"
+      },
+      {
+        "path": "src/data/countryProfiles.ts",
+        "exists": true,
+        "bytes": 15594,
+        "sha256": "88818d1ce3608de8f882ffa3715b09748ca26c23a16f93844251f33b3101a331"
+      }
+    ],
+    "contentHash": "8917e7669fb8fd8d64e83c224b193d634fb7ed2eed3a398224e4bdbf284b7f77"
+  },
+  {
+    "sourceId": "cpc",
+    "adapter": "read-only-entry-fingerprint",
+    "checkout": "../CPC-enforcement-tracker",
+    "ok": true,
+    "entries": [
+      {
+        "path": "src/data/cases.ts",
+        "exists": true,
+        "bytes": 24515,
+        "sha256": "070b6d1bf559b78210c7d07463c8d127490d9d24c2069bcfdcc5bf6787272fa1"
+      },
+      {
+        "path": "src/data/memberStateDecisions.ts",
+        "exists": true,
+        "bytes": 6176,
+        "sha256": "1b804592a18257166de435373054ca31088314ca732c1bc66e303d9f731597bf"
+      }
+    ],
+    "contentHash": "6310392ec0516384e2e0814a4a71e7a0207521b507f35285f38319481d64757b"
+  },
+  {
+    "sourceId": "ai-act",
+    "adapter": "read-only-entry-fingerprint",
+    "checkout": "../AIAct-enforcement-tracker",
+    "ok": true,
+    "entries": [
+      {
+        "path": "src/data/source-snapshot.json",
+        "exists": true,
+        "bytes": 5961,
+        "sha256": "af6eef49a26222ec23aca769c2feeb522c23713bba027dbd4398e70b4a8adf97"
+      },
+      {
+        "path": "src/data/seed.ts",
+        "exists": true,
+        "bytes": 23690,
+        "sha256": "f337c14440079377650d3f440af47aaf808b3bd382aad85b276e8e3b3b218392"
+      }
+    ],
+    "contentHash": "14cb1c2ef02db5d490822300baa26cf6f9479915933a22a48d2f751e78a11308"
+  },
+  {
+    "sourceId": "dma",
+    "adapter": "read-only-entry-fingerprint",
+    "checkout": "../dma-enforcement-tracker",
+    "ok": true,
+    "entries": [
+      {
+        "path": "src/data/cases.ts",
+        "exists": true,
+        "bytes": 14178,
+        "sha256": "3efa36c38b8762fec20a8e574145144c985b0e0142daa5ede9b400ec80099d72"
+      },
+      {
+        "path": "public/data/updates.json",
+        "exists": true,
+        "bytes": 969,
+        "sha256": "c23bdd88d181350110e3c7a71f5145260e477b3181c59f28a7debeac2fc8d6f9"
+      }
+    ],
+    "contentHash": "d65db8a10ff812c58bb0db10750f43c351382ddfe20fc355cb3093ea22c2f5b1"
+  },
+  {
+    "sourceId": "dsa",
+    "adapter": "read-only-entry-fingerprint",
+    "checkout": "../dsa-enforcement-tracker",
+    "ok": true,
+    "entries": [
+      {
+        "path": "src/data/cases.ts",
+        "exists": true,
+        "bytes": 51545,
+        "sha256": "ea1f85a3e1fce53cf431e4871dfcf5a3e15373da92161683527a30c5c1e47572"
+      },
+      {
+        "path": "src/data/exports.ts",
+        "exists": true,
+        "bytes": 5484,
+        "sha256": "5d7ce26264e035a89c2521a98431e1652cb8245a4eed0990d92aacd33d5bbb17"
+      }
+    ],
+    "contentHash": "65f3ef3f7dc087b8137cfa9d65bef2061d0bc85f3f192401ecee3b2dafa6b371"
+  },
+  {
+    "sourceId": "eprivacy",
+    "adapter": "read-only-entry-fingerprint",
+    "checkout": "../ePrivacy-enforcement-Tracker",
+    "ok": true,
+    "entries": [
+      {
+        "path": "src/data/cases.ts",
+        "exists": true,
+        "bytes": 71265,
+        "sha256": "7d9a1313af6cd78bdfac9bc66d477966e7d72d46346ce63331049467b390a808"
+      },
+      {
+        "path": "src/data/dataQuality.ts",
+        "exists": true,
+        "bytes": 5381,
+        "sha256": "bc79e01f7d3d7fb50a1c0c4fdd11a16aeae69d2f10a7710504f113affc7dbceb"
+      }
+    ],
+    "contentHash": "e464dd19be64b3b1a27da2217252c139a328529e8c8ee48f13ceb28f3f7bf932"
+  },
+  {
+    "sourceId": "data-act",
+    "adapter": "read-only-entry-fingerprint",
+    "checkout": "../DataAct-enforcement-tracker",
+    "ok": true,
+    "entries": [
+      {
+        "path": "src/data/registry.ts",
+        "exists": true,
+        "bytes": 175933,
+        "sha256": "357356f92170e64b4f2bc12a7d10d8f184b2688606d26624628b8614bdab9dbf"
+      },
+      {
+        "path": "src/data/types.ts",
+        "exists": true,
+        "bytes": 5705,
+        "sha256": "422b289b64793ddecffb0f8e6398389527dad9bc0c85fc8a21b53e830853aff5"
+      },
+      {
+        "path": "src/data/source-health.ts",
+        "exists": true,
+        "bytes": 3508,
+        "sha256": "30f5289503d41e2aaab3fe8630cae905f728713291cddc0b5329d27d8302b694"
+      }
+    ],
+    "contentHash": "1236ebb24f244703400b5832e1e4f75f22a9d53a2421726e3137c8805d9280aa"
+  },
+  {
+    "sourceId": "cra",
+    "adapter": "read-only-entry-fingerprint",
+    "checkout": "../CRA-enforcement-tracker",
+    "ok": true,
+    "entries": [
+      {
+        "path": "src/data/generated/safety-gate-snapshot.json",
+        "exists": true,
+        "bytes": 137519,
+        "sha256": "74ac4e24a71658422a6eab9935790f13981d818745a5a5e60c1f28429e00db76"
+      },
+      {
+        "path": "src/data/products.ts",
+        "exists": true,
+        "bytes": 640,
+        "sha256": "839136591e12002550e50f504c750e208dc199c5e59894bd878b3e98e509a82c"
+      }
+    ],
+    "contentHash": "a4bd21170e125da4cbc24fc502b1b4ebc43852d6a9f05724c7b4d0abdd7318fe"
+  },
+  {
+    "sourceId": "gdpr-fine-summary",
+    "adapter": "private-input-excluded-from-public-build",
+    "checkout": "../GDPR-Fine-Summary",
+    "ok": false,
+    "excluded": true,
+    "entries": [],
+    "contentHash": null,
+    "reason": "private input is intentionally excluded from the public build"
+  }
+]
