@@ -92,13 +92,13 @@ h1 { font-size: clamp(25px, 3vw, 39px); line-height: 1.08; letter-spacing: -.035
 .text-button { margin-left: auto; border: 0; color: var(--muted); padding: 2px 0; font-size: 10px; }
 .text-button:hover { color: var(--text); }
 .filter-grid { display: grid; grid-template-columns: minmax(220px, 1.35fr) repeat(6, minmax(105px, 1fr)); gap: 9px; }
-.search-field, .select-field { min-width: 0; }
+.search-field-wrap, .select-field { min-width: 0; }
+.search-field-wrap > .filter-field-label, .select-field > span { display: block; height: 9px; color: var(--muted); font-size: 9px; line-height: 1; margin: 0 0 5px 2px; }
 .search-field { height: 40px; border: 1px solid var(--line); background: var(--surface); display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 6px; color: var(--muted); }
 .search-field:focus-within { border-color: #5d6670; box-shadow: 0 0 0 3px rgba(249,115,22,.06); }
 .search-field input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--text); background: transparent; font-size: 11px; }
 .search-field input::placeholder { color: var(--muted-2); }
 kbd { border: 1px solid #3e444b; color: var(--muted); background: #24282d; border-radius: 3px; font-size: 9px; padding: 1px 4px; }
-.select-field > span { display: block; color: var(--muted); font-size: 9px; margin: 0 0 5px 2px; }
 .select-wrap { position: relative; }
 .select-wrap select { width: 100%; height: 40px; appearance: none; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; color: #e4ded4; padding: 0 28px 0 10px; outline: 0; font-size: 10.5px; cursor: pointer; }
 .select-wrap select:focus { border-color: #5d6670; }

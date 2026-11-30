@@ -37,6 +37,7 @@ export const UI = {
   'filter.title': { zh: '筛选', en: 'Filters' },
   'filter.allSources': { zh: '全部来源', en: 'All sources' },
   'filter.active': { zh: '项生效', en: 'active' },
+  'filter.searchLabel': { zh: '搜索', en: 'Search' },
   'filter.searchPlaceholder': { zh: '公司别名、官方案号、法规条款', en: 'Company alias, official reference or legal provision' },
   'filter.regulation': { zh: '法规', en: 'Regulation' },
   'filter.authority': { zh: '机构', en: 'Authority' },
