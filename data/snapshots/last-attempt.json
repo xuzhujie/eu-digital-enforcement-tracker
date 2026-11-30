@@ -1,12 +1,12 @@
 {
   "meta": {
-    "snapshotId": "snapshot-52c4ea8b8ea896a8",
-    "generatedAt": "2026-11-30T06:09:05.462Z",
+    "snapshotId": "snapshot-915814104dcadf47",
+    "generatedAt": "2026-11-30T06:10:40.625Z",
     "dataAsOf": "2026-11-21",
     "coverageCountries": 27,
     "coverageStartYear": 2018,
     "importStatus": "success",
-    "snapshotHash": "52c4ea8b8ea896a8"
+    "snapshotHash": "915814104dcadf47"
   },
   "translations": {
     "records": {
@@ -447,6 +447,16 @@
           "summary": {
             "zh": "欧委会就非法商品系统性风险的评估和缓解不足作出不合规决定；2025 年绑定承诺覆盖其他事项，不是第二笔罚款。上诉及履行结果未核实。",
             "en": "The Commission decided that AliExpress had not adequately assessed and mitigated systemic risks from illegal products. The 2025 binding commitments concerned other issues and are not a second fine. Appeal and implementation outcomes are unverified."
+          }
+        },
+        "dsa-upstream-ec-temu-2024": {
+          "title": {
+            "zh": "Temu：非法商品系统性风险评估",
+            "en": "Temu: systemic risk assessment for illegal products"
+          },
+          "summary": {
+            "zh": "欧委会依据第 34 条就风险评估不足作出 €2 亿罚款决定，后续接受整改计划。整改计划获批不是另一笔罚款，也不证明整改已经完成。",
+            "en": "The Commission imposed a €200m fine for inadequate risk assessment under Article 34 and later accepted a corrective action plan. Approval is neither another fine nor evidence of completed remediation."
           }
         }
       },
@@ -1321,8 +1331,8 @@
       "lastSuccessfulAt": "2026-11-20",
       "fetchedAt": "2026-11-29",
       "recordCount": 20,
-      "loadedRecordCount": 3,
-      "caseCount": 2,
+      "loadedRecordCount": 4,
+      "caseCount": 3,
       "note": "DSA 已接入经官方证据复核的子集；其余上游记录不代表已入库。"
     },
     {
@@ -1619,6 +1629,12 @@
       "legalName": "AliExpress",
       "brand": "AliExpress",
       "aliases": []
+    },
+    {
+      "id": "dsa-upstream-ec-temu-2024-entity",
+      "legalName": "Temu",
+      "brand": "Temu",
+      "aliases": []
     }
   ],
   "legalBases": [
@@ -1755,6 +1771,14 @@
       "label": "DSA Arts. 34–35",
       "family": "DSA",
       "provision": "Regulation (EU) 2022/2065, Articles 34–35",
+      "jurisdiction": "EU",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj"
+    },
+    {
+      "id": "dsa-upstream-ec-temu-2024-legal",
+      "label": "DSA Arts. 34",
+      "family": "DSA",
+      "provision": "Regulation (EU) 2022/2065, Articles 34",
       "jurisdiction": "EU",
       "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj"
     }
@@ -2019,6 +2043,44 @@
         "dsa-upstream-ec-aliexpress-2024-evidence-opening",
         "dsa-upstream-ec-aliexpress-2024-evidence-commitments",
         "dsa-upstream-ec-aliexpress-2024-evidence-fine"
+      ],
+      "publicOrigin": "source_snapshot",
+      "identityNote": "EC + upstream record ID; legal addressee and official docket not established by the cited notice."
+    },
+    {
+      "recordKind": "case",
+      "id": "dsa-upstream-ec-temu-2024",
+      "sourceIds": [
+        "dsa"
+      ],
+      "authorityId": "ec",
+      "country": "European Union",
+      "countryCode": "EU",
+      "entityId": "dsa-upstream-ec-temu-2024-entity",
+      "title": "Temu：非法商品系统性风险评估",
+      "officialReference": null,
+      "rawRecordId": "ec-temu-2024",
+      "rawPath": "src/data/cases.ts",
+      "status": "remedy",
+      "legalBasisIds": [
+        "dsa-upstream-ec-temu-2024-legal"
+      ],
+      "decisionDate": "2026-05-28",
+      "publicationDate": "2026-05-28",
+      "verifiedAt": "2026-11-30",
+      "summary": "欧委会依据第 34 条就风险评估不足作出 €2 亿罚款决定，后续接受整改计划。整改计划获批不是另一笔罚款，也不证明整改已经完成。",
+      "initialAmountIds": [
+        "dsa-upstream-ec-temu-2024-fine"
+      ],
+      "eventIds": [
+        "dsa-upstream-ec-temu-2024-opening",
+        "dsa-upstream-ec-temu-2024-commitments",
+        "dsa-upstream-ec-temu-2024-decision"
+      ],
+      "evidenceIds": [
+        "dsa-upstream-ec-temu-2024-evidence-opening",
+        "dsa-upstream-ec-temu-2024-evidence-commitments",
+        "dsa-upstream-ec-temu-2024-evidence-fine"
       ],
       "publicOrigin": "source_snapshot",
       "identityNote": "EC + upstream record ID; legal addressee and official docket not established by the cited notice."
@@ -2325,10 +2387,34 @@
       "caseId": "dsa-upstream-ec-aliexpress-2024",
       "kind": "remedy",
       "date": "2025-06-18",
-      "label": "承诺具有约束力",
+      "label": "欧委会作出绑定承诺决定",
       "amountIds": [],
       "evidenceIds": [
         "dsa-upstream-ec-aliexpress-2024-evidence-commitments"
+      ]
+    },
+    {
+      "id": "dsa-upstream-ec-temu-2024-fine-decision",
+      "caseId": "dsa-upstream-ec-temu-2024",
+      "kind": "decision",
+      "date": "2026-05-28",
+      "label": "€200m 罚款决定",
+      "amountIds": [
+        "dsa-upstream-ec-temu-2024-fine"
+      ],
+      "evidenceIds": [
+        "dsa-upstream-ec-temu-2024-evidence-fine"
+      ]
+    },
+    {
+      "id": "dsa-upstream-ec-temu-2024-commitment-decision",
+      "caseId": "dsa-upstream-ec-temu-2024",
+      "kind": "remedy",
+      "date": "2026-10-26",
+      "label": "欧委会接受第 34 条整改计划",
+      "amountIds": [],
+      "evidenceIds": [
+        "dsa-upstream-ec-temu-2024-evidence-commitments"
       ]
     }
   ],
@@ -2468,6 +2554,24 @@
         "label": "Commission fine decision"
       },
       "decisionDate": "2026-07-20",
+      "currentStatus": "remedy",
+      "sourceIds": [
+        "dsa"
+      ]
+    },
+    {
+      "id": "dsa-upstream-ec-temu-2024-fine",
+      "caseId": "dsa-upstream-ec-temu-2024",
+      "amount": {
+        "currency": "EUR",
+        "minorUnits": 20000000000,
+        "display": "€200m",
+        "stage": "initial",
+        "countable": true,
+        "allocationStatus": "exact",
+        "label": "Commission fine decision"
+      },
+      "decisionDate": "2026-05-28",
       "currentStatus": "remedy",
       "sourceIds": [
         "dsa"
@@ -2711,7 +2815,7 @@
       "id": "dsa-upstream-ec-aliexpress-2024-commitments",
       "caseId": "dsa-upstream-ec-aliexpress-2024",
       "date": "2025-06-18",
-      "label": "承诺具有约束力",
+      "label": "欧委会作出绑定承诺决定",
       "kind": "remedy",
       "description": "",
       "evidenceIds": [
@@ -2727,6 +2831,39 @@
       "description": "",
       "evidenceIds": [
         "dsa-upstream-ec-aliexpress-2024-evidence-fine"
+      ]
+    },
+    {
+      "id": "dsa-upstream-ec-temu-2024-opening",
+      "caseId": "dsa-upstream-ec-temu-2024",
+      "date": "2024-10-31",
+      "label": "启动 DSA 正式程序",
+      "kind": "procedure",
+      "description": "",
+      "evidenceIds": [
+        "dsa-upstream-ec-temu-2024-evidence-opening"
+      ]
+    },
+    {
+      "id": "dsa-upstream-ec-temu-2024-commitments",
+      "caseId": "dsa-upstream-ec-temu-2024",
+      "date": "2026-10-26",
+      "label": "欧委会接受第 34 条整改计划",
+      "kind": "remedy",
+      "description": "",
+      "evidenceIds": [
+        "dsa-upstream-ec-temu-2024-evidence-commitments"
+      ]
+    },
+    {
+      "id": "dsa-upstream-ec-temu-2024-decision",
+      "caseId": "dsa-upstream-ec-temu-2024",
+      "date": "2026-05-28",
+      "label": "€200m 罚款决定",
+      "kind": "decision",
+      "description": "",
+      "evidenceIds": [
+        "dsa-upstream-ec-temu-2024-evidence-fine"
       ]
     }
   ],
@@ -2754,11 +2891,21 @@
     {
       "id": "dsa-upstream-ec-aliexpress-2024-commitment-measure",
       "caseId": "dsa-upstream-ec-aliexpress-2024",
-      "label": "承诺具有约束力",
-      "status": "binding",
+      "label": "欧委会作出绑定承诺决定",
+      "status": "binding_commitment",
       "date": "2025-06-18",
       "evidenceIds": [
         "dsa-upstream-ec-aliexpress-2024-evidence-commitments"
+      ]
+    },
+    {
+      "id": "dsa-upstream-ec-temu-2024-commitment-measure",
+      "caseId": "dsa-upstream-ec-temu-2024",
+      "label": "欧委会接受第 34 条整改计划",
+      "status": "approved_action_plan",
+      "date": "2026-10-26",
+      "evidenceIds": [
+        "dsa-upstream-ec-temu-2024-evidence-commitments"
       ]
     }
   ],
@@ -3036,6 +3183,36 @@
       "url": "https://cyprus.representation.ec.europa.eu/news/commission-fines-aliexpress-eur550-million-breaching-digital-services-act-2026-07-20_en",
       "publishedDate": "2026-07-20",
       "title": "Commission fines AliExpress under the DSA",
+      "publisher": "European Commission",
+      "excerpt": "",
+      "verifiedAt": "2026-11-30",
+      "status": "verified"
+    },
+    {
+      "id": "dsa-upstream-ec-temu-2024-evidence-opening",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/commission-opens-formal-proceedings-against-temu-under-digital-services-act",
+      "publishedDate": "2024-10-31",
+      "title": "Commission opens formal DSA proceedings against Temu",
+      "publisher": "European Commission",
+      "excerpt": "",
+      "verifiedAt": "2026-11-30",
+      "status": "verified"
+    },
+    {
+      "id": "dsa-upstream-ec-temu-2024-evidence-commitments",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/commission-accepts-temus-corrective-measures-terminate-breach-digital-services-act",
+      "publishedDate": "2026-10-26",
+      "title": "Commission accepts Temu’s corrective measures",
+      "publisher": "European Commission",
+      "excerpt": "",
+      "verifiedAt": "2026-11-30",
+      "status": "verified"
+    },
+    {
+      "id": "dsa-upstream-ec-temu-2024-evidence-fine",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/commission-fines-temu-eu200-million-breaching-digital-services-act",
+      "publishedDate": "2026-05-28",
+      "title": "Commission fines Temu under the DSA",
       "publisher": "European Commission",
       "excerpt": "",
       "verifiedAt": "2026-11-30",

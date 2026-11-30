@@ -142,8 +142,8 @@
     "ingestion": {
       "state": "reviewed_subset",
       "reason": null,
-      "accepted": 1,
-      "pendingCount": 8
+      "accepted": 2,
+      "pendingCount": 7
     }
   },
   {

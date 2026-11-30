@@ -59,7 +59,7 @@ function normalize(row, review) {
   if (row.caseId !== row.id || row.category !== 'decision' || row.fine !== review.fine.eurMillions ||
       !Number.isSafeInteger(minorUnits) || minorUnits <= 0 || !hasEvent('decision', review.fine.date) ||
       row.openingDate !== review.opening.date ||
-      (review.commitment && !hasEvent('remedy', review.commitment.date))) {
+      (review.remedy && !hasEvent('remedy', review.remedy.date))) {
     throw new Error('upstream facts disagree with reviewed official evidence')
   }
   const id = rowId(row.id)
@@ -71,14 +71,14 @@ function normalize(row, review) {
     excerpt: '', verifiedAt: review.verifiedAt, status: 'verified' })
   const evOpening = evidence('opening', review.opening, 'Commission opens formal DSA proceedings against ' + review.brand)
   const evFine = evidence('fine', review.fine, 'Commission fines ' + review.brand + ' under the DSA')
-  const evCommitment = review.commitment && evidence('commitments', review.commitment, 'Commission makes ' + review.brand + ' commitments binding')
+  const evRemedy = review.remedy && evidence('commitments', review.remedy, review.remedy.title)
   const openEvent = { id: id + '-opening', caseId: id, date: row.openingDate, label: '启动 DSA 正式程序', kind: 'procedure', description: '', evidenceIds: [evOpening.id] }
   const fineText = '€' + row.fine + 'm'
   const fineEvent = { id: id + '-decision', caseId: id, date: review.fine.date, label: fineText + ' 罚款决定', kind: 'decision', description: '', evidenceIds: [evFine.id] }
-  const commitmentEvent = evCommitment && { id: id + '-commitments', caseId: id, date: review.commitment.date, label: '承诺具有约束力', kind: 'remedy', description: '', evidenceIds: [evCommitment.id] }
-  const events = [openEvent, ...(commitmentEvent ? [commitmentEvent] : []), fineEvent]
+  const remedyEvent = evRemedy && { id: id + '-commitments', caseId: id, date: review.remedy.date, label: review.remedy.label, kind: 'remedy', description: '', evidenceIds: [evRemedy.id] }
+  const events = [openEvent, ...(remedyEvent ? [remedyEvent] : []), fineEvent]
   const sources = [sourceId]
-  const evidenceRows = [evOpening, ...(evCommitment ? [evCommitment] : []), evFine]
+  const evidenceRows = [evOpening, ...(evRemedy ? [evRemedy] : []), evFine]
   return {
     entities: [{ id: entityId, legalName: review.brand, brand: review.brand, aliases: [] }],
     legalBases: [{ id: legalId, label: 'DSA Arts. ' + review.articles, family: 'DSA', provision: 'Regulation (EU) 2022/2065, Articles ' + review.articles, jurisdiction: 'EU', sourceUrl: 'https://eur-lex.europa.eu/eli/reg/2022/2065/oj' }],
@@ -90,10 +90,10 @@ function normalize(row, review) {
       publicOrigin: 'source_snapshot',
       identityNote: 'EC + upstream record ID; legal addressee and official docket not established by the cited notice.' }],
     decisions: [{ id: id + '-fine-decision', caseId: id, kind: 'decision', date: fineEvent.date, label: fineEvent.label, amountIds: [fineId], evidenceIds: [evFine.id] },
-      ...(commitmentEvent ? [{ id: id + '-commitment-decision', caseId: id, kind: 'remedy', date: commitmentEvent.date, label: commitmentEvent.label, amountIds: [], evidenceIds: [evCommitment.id] }] : [])],
+      ...(remedyEvent ? [{ id: id + '-commitment-decision', caseId: id, kind: 'remedy', date: remedyEvent.date, label: remedyEvent.label, amountIds: [], evidenceIds: [evRemedy.id] }] : [])],
     penalties: [{ id: fineId, caseId: id, amount: { currency: 'EUR', minorUnits, display: fineText, stage: 'initial', countable: true, allocationStatus: 'exact', label: 'Commission fine decision' }, decisionDate: fineEvent.date, currentStatus: 'remedy', sourceIds: sources }],
     events,
-    remedies: commitmentEvent ? [{ id: id + '-commitment-measure', caseId: id, label: commitmentEvent.label, status: 'binding', date: commitmentEvent.date, evidenceIds: [evCommitment.id] }] : [],
+    remedies: remedyEvent ? [{ id: id + '-commitment-measure', caseId: id, label: remedyEvent.label, status: review.remedy.kind, date: remedyEvent.date, evidenceIds: [evRemedy.id] }] : [],
     evidence: evidenceRows,
   }
 }

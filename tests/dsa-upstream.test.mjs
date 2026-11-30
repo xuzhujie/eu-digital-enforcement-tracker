@@ -9,6 +9,13 @@ import ts from 'typescript'
 import { exportFiltered, parseQuery } from '../scripts/lib/analytics.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
+const temu = `{
+  id: 'ec-temu-2024', case_id: 'ec-temu-2024',
+  category: 'decision', fine: 200, first_date: '2024-10-31',
+  events: [{ date: '2026-05-28', kind: 'decision' },
+           { date: '2026-10-26', kind: 'remedy' },
+           { date: '2026-11-17', kind: 'finding' }],
+}`
 const row = `{
   id: 'ec-aliexpress-2024', case_id: 'ec-aliexpress-2024',
   category: 'decision', fine: 550, first_date: '2024-03-14',
@@ -79,4 +86,14 @@ test('real DSA source identity changes the public snapshot once, and failed refr
   const recovered = run()
   assert.equal(recovered.snapshot.meta.snapshotHash, after.snapshot.meta.snapshotHash)
   assert.equal(recovered.diff.modified, 0)
+
+  source(row, temu)
+  const withTemu = run()
+  assert.equal(withTemu.dsa.metrics.cases, 3)
+  assert.equal(withTemu.dsa.metrics.finesDecided, 87000000000)
+  const temuCase = withTemu.dsa.cases.find(c => c.rawRecordId === 'ec-temu-2024')
+  assert.equal(withTemu.dsa.penalties.filter(p => p.caseId === temuCase.id).length, 1)
+  assert.ok(withTemu.dsa.remedies.some(r => r.caseId === temuCase.id && r.status === 'approved_action_plan'))
+  assert.ok(withTemu.dsa.decisions.some(d => d.caseId === temuCase.id && d.kind === 'remedy' && d.amountIds.length === 0))
+  assert.equal(run().diff.added, 0)
 })

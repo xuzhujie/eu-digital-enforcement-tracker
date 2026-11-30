@@ -11,10 +11,6 @@
       "date": "2024-03-14",
       "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_24_1485"
     },
-    "commitment": {
-      "date": "2025-06-18",
-      "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_25_1551"
-    },
     "title": {
       "zh": "AliExpress：非法商品系统性风险",
       "en": "AliExpress: systemic risks from illegal products"
@@ -23,6 +19,42 @@
       "zh": "欧委会就非法商品系统性风险的评估和缓解不足作出不合规决定；2025 年绑定承诺覆盖其他事项，不是第二笔罚款。上诉及履行结果未核实。",
       "en": "The Commission decided that AliExpress had not adequately assessed and mitigated systemic risks from illegal products. The 2025 binding commitments concerned other issues and are not a second fine. Appeal and implementation outcomes are unverified."
     },
-    "articles": "34–35"
+    "articles": "34–35",
+    "remedy": {
+      "date": "2025-06-18",
+      "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_25_1551",
+      "kind": "binding_commitment",
+      "label": "欧委会作出绑定承诺决定",
+      "title": "Commission makes AliExpress commitments binding"
+    }
+  },
+  "ec-temu-2024": {
+    "brand": "Temu",
+    "verifiedAt": "2026-11-30",
+    "articles": "34",
+    "fine": {
+      "date": "2026-05-28",
+      "eurMillions": 200,
+      "url": "https://digital-strategy.ec.europa.eu/en/news/commission-fines-temu-eu200-million-breaching-digital-services-act"
+    },
+    "opening": {
+      "date": "2024-10-31",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/commission-opens-formal-proceedings-against-temu-under-digital-services-act"
+    },
+    "remedy": {
+      "date": "2026-10-26",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/commission-accepts-temus-corrective-measures-terminate-breach-digital-services-act",
+      "kind": "approved_action_plan",
+      "label": "欧委会接受第 34 条整改计划",
+      "title": "Commission accepts Temu’s corrective measures"
+    },
+    "title": {
+      "zh": "Temu：非法商品系统性风险评估",
+      "en": "Temu: systemic risk assessment for illegal products"
+    },
+    "summary": {
+      "zh": "欧委会依据第 34 条就风险评估不足作出 €2 亿罚款决定，后续接受整改计划。整改计划获批不是另一笔罚款，也不证明整改已经完成。",
+      "en": "The Commission imposed a €200m fine for inadequate risk assessment under Article 34 and later accepted a corrective action plan. Approval is neither another fine nor evidence of completed remediation."
+    }
   }
 }

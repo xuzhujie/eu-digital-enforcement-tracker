@@ -13,3 +13,7 @@
 `node --test tests/dsa-upstream.test.mjs` 在隔离目录真实运行 import CLI：先无 AliExpress，随后新增真实案件 ID 对应的最小输入，再重跑、改格式、模拟消失/金额冲突/重复/不可读。预期 DSA 过滤下案件 1 → 2，罚款 €120m → €670m；导出与看板使用相同筛选口径。待审项无金额影响。完整数据使用本机上游的 `npm run import`，再 `npm run validate && npm test && npm run build`。
 
 下一步才扩其他源：先把 PTS 的 programme snapshot 与逐案 ID 分开；AI Act 第 85 条内部收件与正式立案/制裁分开。两者不是用来补本次 DSA 案件总数的。
+
+### 第二条真实记录：Temu
+
+以同一规则接入 Temu：2026-05-28 第 34 条 €200m 罚款、2026-10-26 整改方案获批。获批不等于实施完成，也不等于又有罚款。2026-11-17 第 35 条措施初步认定不计入罚款；当前上游案件行未包含该事件，因此未为它生成公开案件或决定。CPC 程序也不并入 DSA。以只有 X + AliExpress 为对照，加入 Temu 后 DSA 正式案件从 2 到 3，罚款从 €670m 到 €870m；重跑不变。
