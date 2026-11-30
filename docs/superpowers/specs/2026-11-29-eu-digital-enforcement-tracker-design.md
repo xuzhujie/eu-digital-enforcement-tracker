@@ -59,7 +59,7 @@ Amounts use `{ currency, minorUnits, display, stage, countable, allocationStatus
 - DMA, DSA, ePrivacy and GDPR sample rows enter the case table. DGA, DORA, NIS2, Data Act, and AI Act primarily enter timeline/register/procedure views until a public, source-backed enforcement decision is verified.
 - CPC is a coordination mechanism. Each case carries the actual UCPD/CRD/UCTD/Price Indication/Geo-blocking basis and is counted once even if several directives apply.
 - CRA exposes Safety Gate product records and explicit “CRA cases not verified” coverage; Safety Gate alerts are not CRA enforcement cases.
-- GDPR-Fine-Summary is a private, publication-blocked input until CMS licensing and publication scope are confirmed. The public build neither reads nor derives rows, indexes, statistics, downloads, or CI artifacts from it; only independently verified official decisions may appear publicly.
+- GDPR-Fine-Summary has two explicitly separated layers: a CC BY-NC-SA 4.0 licensed public reference snapshot with 3,202 ETids, and an independent official evidence layer. The public build reads only the committed normalized reference JSON; it never checks out the private workbook or credentials. Reference rows do not become official cases, events, or penalty totals.
 
 ## Visual system
 

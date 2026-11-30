@@ -7,11 +7,12 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const MANIFEST_PATH = path.join(ROOT, 'data/source-manifest.json')
 const SEED_PATH = path.join(ROOT, 'data/seed-records.json')
 const TRANSLATIONS_PATH = path.join(ROOT, 'data/translations.json')
+const GDPR_REFERENCE_PATH = path.join(ROOT, 'data/gdpr-reference.json')
 const CURRENT_PATH = path.join(ROOT, 'public/data/current-snapshot.json')
 const LAST_SUCCESS_PATH = path.join(ROOT, 'data/snapshots/last-success.json')
 const LAST_ATTEMPT_PATH = path.join(ROOT, 'data/snapshots/last-attempt.json')
 
-const COLLECTIONS = ['cases', 'procedures', 'decisions', 'penalties', 'events', 'remedies', 'recalls', 'evidence']
+const COLLECTIONS = ['cases', 'procedures', 'decisions', 'penalties', 'events', 'remedies', 'recalls', 'evidence', 'referenceRecords']
 
 export function readJson(filePath) {
   return JSON.parse(fs.readFileSync(filePath, 'utf8'))
@@ -27,6 +28,10 @@ export function loadManifest() {
 
 export function loadTranslations() {
   return readJson(TRANSLATIONS_PATH)
+}
+
+export function loadGdprReference() {
+  return readJson(GDPR_REFERENCE_PATH)
 }
 
 function nowIso() {
@@ -53,6 +58,7 @@ function snapshotId(snapshot) {
 export function normalizeSeed(seed = loadSeed(), manifest = loadManifest(), options = {}) {
   const generatedAt = options.generatedAt ?? nowIso()
   const dataAsOf = options.dataAsOf ?? '2026-11-21'
+  const gdprReference = options.gdprReference ?? loadGdprReference()
   const snapshot = {
     meta: {
       snapshotId: 'pending',
@@ -79,6 +85,20 @@ export function normalizeSeed(seed = loadSeed(), manifest = loadManifest(), opti
     evidence: seed.evidence ?? [],
     conflicts: seed.conflicts ?? [],
     coverageGaps: seed.coverageGaps ?? [],
+    referenceMeta: {
+      datasetId: gdprReference.datasetId,
+      sourceId: gdprReference.sourceId,
+      sourceUrl: gdprReference.sourceUrl,
+      sourceSnapshotDate: gdprReference.sourceSnapshotDate,
+      sourceCommit: gdprReference.sourceCommit,
+      sourcePath: gdprReference.sourcePath,
+      recordCount: gdprReference.recordCount,
+      license: gdprReference.license,
+      attribution: gdprReference.attribution,
+      transformations: gdprReference.transformations,
+      note: gdprReference.note,
+    },
+    referenceRecords: gdprReference.records ?? [],
   }
   snapshot.meta.snapshotHash = hashSnapshot(snapshot)
   snapshot.meta.snapshotId = snapshotId(snapshot)
@@ -90,6 +110,7 @@ function sourceIdsForItem(snapshot, collection, item) {
   if (linkedCase?.publicOrigin === 'independent_official') return []
   if (item.publicOrigin === 'independent_official') return []
   if (item.sourceIds) return item.sourceIds
+  if (item.sourceId) return [item.sourceId]
   if (collection === 'decisions' || collection === 'penalties' || collection === 'events' || collection === 'remedies') {
     const caseId = item.caseId
     if (linkedCase?.publicOrigin === 'independent_official') return []
@@ -142,6 +163,12 @@ export function validateSnapshot(snapshot) {
   const warnings = []
   const sourceIds = new Set(snapshot.sources.map((source) => source.id))
   if (sourceIds.size !== 11) errors.push(`expected 11 unique sources, got ${sourceIds.size}`)
+
+  const referenceRecords = snapshot.referenceRecords ?? []
+  const referenceIds = new Set(referenceRecords.map((record) => record.etid))
+  if (referenceIds.size !== referenceRecords.length) errors.push('duplicate GDPR reference ETid')
+  if (snapshot.referenceMeta?.recordCount !== referenceRecords.length) errors.push('GDPR reference count mismatch')
+  if (snapshot.referenceMeta?.license?.spdx !== 'CC-BY-NC-SA-4.0') errors.push('GDPR reference license metadata missing')
 
   const identities = new Set()
   for (const item of snapshot.cases) {

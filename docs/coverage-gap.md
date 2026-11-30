@@ -26,7 +26,7 @@ CRA 来源当前接入 `src/data/generated/safety-gate-snapshot.json` 的 Safety
 | ePrivacy | 已有覆盖 | 2018–2026；成员国 DPA/实施法、CNIL 与国家决定 | [ePrivacy Directive](https://eur-lex.europa.eu/eli/dir/2002/58/oj) | Solocal SAN-2025-001 的 GDPR/CPCE €900,000 为联合未分摊金额 |
 | Data Act | 有监管依据但暂无核实案件 | 2023–2026；成员国 Data Coordinator、投诉入口、公开决定候选 | [Data Act](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R2854) | 主管机关/投诉/实施登记，不推断公开罚款 |
 | CRA / GPSR | 已有覆盖（产品安全线） | 2023–2026；Safety Gate XML、产品通报、召回/下架 | [CRA](https://eur-lex.europa.eu/eli/reg/2024/2847/oj) / [GPSR](https://eur-lex.europa.eu/eli/reg/2023/988/oj) | 召回/风险/禁售独立视图；CRA 个案为 0 |
-| GDPR-Fine-Summary | 暂不纳入（私有汇总表） | 2018–2026；授权本地固定 commit 的私有 xlsx 仅作 ETid 核对；公开版检索 BfDI、成员国 DPA、EDPB 与法院官方决定 | [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj) | CMS 许可/发布范围确认前不发布表、派生数据或统计；公开版只收录独立核实的官方决定，1&1 Telecom 改判链单独保留 |
+| GDPR-Fine-Summary | 已有公开参考层；官方证据层独立 | 2018–2026；公开参考快照含 3,202 条 ETid；BfDI、成员国 DPA、EDPB 与法院官方决定另行核验 | [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj) / [EnforcementTracker](https://www.enforcementtracker.com/) | ETid 参考行不等于官方案件，不进入官方罚款统计；固定快照日期 2026-07-21，1&1 Telecom 改判链单独保留 |
 
 ## 额外候选
 

@@ -36,6 +36,33 @@ export function inspectSource(source, root) {
       reason: 'private input is intentionally excluded from the public build',
     }
   }
+  if (source.publicDataPolicy === 'public_reference') {
+    const relativePath = source.publicDataEntry
+    const absolutePath = relativePath ? path.resolve(root, relativePath) : null
+    try {
+      if (!absolutePath || !fs.statSync(absolutePath).isFile()) throw new Error('public reference file not found')
+      const digest = fileDigest(absolutePath)
+      return {
+        sourceId: source.id,
+        adapter: 'checked-in-public-reference',
+        checkout: null,
+        ok: true,
+        excluded: false,
+        entries: [{ path: relativePath, exists: true, ...digest }],
+        contentHash: digest.sha256,
+      }
+    } catch (error) {
+      return {
+        sourceId: source.id,
+        adapter: 'checked-in-public-reference',
+        checkout: null,
+        ok: false,
+        excluded: false,
+        entries: [{ path: relativePath ?? '', exists: false, reason: error instanceof Error ? error.message : 'unreadable' }],
+        contentHash: null,
+      }
+    }
+  }
   const checkoutPath = resolveCheckout(source, root)
   const entries = entryList(source.dataEntry).map((relativePath) => {
     const absolutePath = checkoutPath ? path.resolve(checkoutPath, relativePath) : null

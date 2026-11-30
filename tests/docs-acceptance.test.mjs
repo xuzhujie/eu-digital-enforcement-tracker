@@ -25,6 +25,6 @@ test('README exposes local import, validate, test and build commands', () => {
 test('style and licensing note separates UI code from source-data rights', () => {
   const text = fs.readFileSync(new URL('../docs/style-and-licensing.md', import.meta.url), 'utf8')
   assert.match(text, /src\/styles\.css/)
-  assert.match(text, /GDPR 私有输入/)
+  assert.match(text, /GDPR 参考数据/)
   assert.match(text, /没有选择项目开源许可证/)
 })

@@ -2,7 +2,7 @@
 
 本清单按 2026-11-29 本地 checkout 与只读 Git metadata 核验。`checkedOutCommit` 为空表示本地目录没有 `.git`，不是“已接通”的占位；这类来源仍只使用已有本地快照，并在产品内显示受限/滞后说明。
 
-`npm run import` 会通过 `scripts/adapters/read-only.mjs` 对公开 checkout 的 declared data entry 做只读存在性、字节数和 SHA-256 指纹检查，并把 GDPR 私有输入明确标为 excluded；结果写入 `data/staging/adapter-checks.json`。规范化案件/程序数据仍来自已核验的 source-backed snapshot，不执行原仓库代码，也不写回原目录。
+`npm run import` 会通过 `scripts/adapters/read-only.mjs` 对公开 checkout 的 declared data entry 做只读存在性、字节数和 SHA-256 指纹检查，并对 GDPR 公开参考 JSON 做独立指纹检查；结果写入 `data/staging/adapter-checks.json`。规范化案件/程序数据仍来自已核验的 source-backed snapshot，不执行原仓库代码，也不写回原目录。
 
 | 来源 | 本地 checkout | checked-out commit | remote HEAD | 记录入口 | 记录数 / 载入 | 状态 |
 |---|---|---|---|---|---:|---|
@@ -16,15 +16,15 @@
 | ePrivacy | `../ePrivacy-enforcement-Tracker` | `0c29eb31` | `c25fce80` | `src/data/cases.ts` | 34 / 1 | connected |
 | Data Act | `../DataAct-enforcement-tracker` | 不可核验（无 `.git`） | `caf6b189` | `src/data/registry.ts` | 173 / 2 | limited |
 | CRA / GPSR | `../CRA-enforcement-tracker` | `94b27042` | `94b27042` | `src/data/generated/safety-gate-snapshot.json` | 120 / 3 | connected |
-| GDPR Fine Summary | `../GDPR-Fine-Summary` | `ddd55040` | `ddd55040` | `outputs/20260721_update/GDPR Fine Summary.xlsx`（私有） | 0 / 1 个独立官方决定 | blocked |
+| GDPR Fine Summary | `../GDPR-Fine-Summary`（仅授权导出） | `ddd55040` | `ddd55040` | `outputs/20260721_update/GDPR Fine Summary.xlsx` → `data/gdpr-reference.json` | 3,202 / 3,202 参考记录；1 个独立官方决定 | connected（参考层） |
 
 许可：截至本次本地核验，11 个 checkout 均没有可确认的顶层 `LICENSE` 文件；DMA README 还明确建议补充许可证。总库因此不复制原仓库代码，只保存入口、来源链接、commit、raw path 和核验状态。
 
-## GDPR 私有输入边界
+## GDPR 公开参考层边界
 
-GDPR-Fine-Summary 的唯一允许输入是固定 commit `ddd550408a472d40ebca4a74508924eac71d6b5a` 中的 `outputs/20260721_update/GDPR Fine Summary.xlsx`。授权本地命令 `npm run verify:gdpr-private` 只读取该 Git blob，核对 3,202 个唯一连续 ETid；根目录旧表、2025/2026 分年表和其他导出不属于适配器输入。
+GDPR-Fine-Summary 的唯一允许输入仍是固定 commit `ddd550408a472d40ebca4a74508924eac71d6b5a` 中的 `outputs/20260721_update/GDPR Fine Summary.xlsx`。授权本地命令 `npm run verify:gdpr-private` 与 `npm run export:gdpr-public` 只读取该 Git blob，核对 3,202 个唯一连续 ETid；根目录旧表、2025/2026 分年表和其他导出不属于适配器输入。
 
-由于 CMS 许可和发布范围尚未确认，公开构建不 checkout、读取或发布该 workbook，也不把其行、汇总、搜索索引、统计、导出或 CI 制品带入仓库。公开版仅保留独立官方证据核实的 1&1 Telecom 决定链；该案不使用 ETid 作为公开案号。
+公开构建不 checkout、读取或发布该 workbook，只读取已提交的规范化 JSON。公开参考层按 CC BY-NC-SA 4.0 发布，并明确标注它不是官方证据层；公开版仍单独保留独立官方证据核实的 1&1 Telecom 决定链，该案不使用 ETid 作为官方案号。
 
 ## 阻塞输入
 

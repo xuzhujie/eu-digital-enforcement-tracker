@@ -217,12 +217,18 @@
   },
   {
     "sourceId": "gdpr-fine-summary",
-    "adapter": "private-input-excluded-from-public-build",
-    "checkout": "../GDPR-Fine-Summary",
-    "ok": false,
-    "excluded": true,
-    "entries": [],
-    "contentHash": null,
-    "reason": "private input is intentionally excluded from the public build"
+    "adapter": "checked-in-public-reference",
+    "checkout": null,
+    "ok": true,
+    "excluded": false,
+    "entries": [
+      {
+        "path": "data/gdpr-reference.json",
+        "exists": true,
+        "bytes": 4171003,
+        "sha256": "bcb3b76dbcefa104e316643fbb86faec82467625b3149e176a542e2b23a1a901"
+      }
+    ],
+    "contentHash": "bcb3b76dbcefa104e316643fbb86faec82467625b3149e176a542e2b23a1a901"
   }
 ]

@@ -22,10 +22,11 @@ test('dashboard automation is bounded and does not rebuild no-op snapshots', () 
   assert.doesNotMatch(ci, /^\s*push:\s*$/m, 'post-merge CI should not duplicate the Pages build')
 })
 
-test('GDPR online update policy keeps private raw data outside the public build', () => {
+test('GDPR online update policy publishes a reviewed reference layer without private raw input', () => {
   const policy = read('docs/gdpr-online-update.md')
-  assert.match(policy, /private-only/i)
-  assert.match(policy, /fixed commit/i)
+  assert.match(policy, /公开参考层/)
+  assert.match(policy, /data\/gdpr-reference\.json/)
+  assert.match(policy, /固定 commit|fixed commit/i)
   assert.match(policy, /license|许可/i)
   assert.match(policy, /public build|公开构建/i)
   assert.match(policy, /human|人工|review|审核/i)

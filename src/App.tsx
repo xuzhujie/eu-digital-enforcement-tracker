@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import type { FilterState, Locale, Snapshot } from './types'
-import { buildMetrics, exportFiltered, filterSnapshot, parseQuery, serializeQuery } from './lib/analytics'
+import { buildMetrics, exportFiltered, filterReferenceRecords, filterSnapshot, parseQuery, serializeQuery } from './lib/analytics'
 import { ActivityList } from './components/ActivityList'
 import { CaseDrawer } from './components/CaseDrawer'
 import { CaseTable } from './components/CaseTable'
 import { CoveragePanel } from './components/CoveragePanel'
 import { FilterBar } from './components/FilterBar'
+import { GdprReferencePanel } from './components/GdprReferencePanel'
 import { Icon } from './components/Icon'
 import { MetricCards } from './components/MetricCard'
 import { Sidebar } from './components/Sidebar'
@@ -63,6 +64,7 @@ export default function App() {
 
   const snapshot = loadState.snapshot
   const filtered = filterSnapshot(snapshot, filters)
+  const filteredReferences = filterReferenceRecords(snapshot, filters)
   const metrics = buildMetrics(filtered, snapshot)
   const selectedCase = snapshot.cases.find((item) => item.id === filters.caseId) ?? null
   const updateFilters = (patch: Partial<FilterState>) => setFilters((current) => ({ ...current, ...patch }))
@@ -98,19 +100,19 @@ export default function App() {
   const activeSourceLabel = activeSourceRecord ? sourceText(snapshot, locale, activeSourceRecord.id, 'name', activeSourceRecord.shortName) : ''
 
   return <div className="app-shell">
-    <Sidebar sources={snapshot.sources} snapshot={snapshot} locale={locale} activeSource={activeSource} onSourceClick={(source) => updateFilters({ source: source.id, view: 'all', caseId: '' })} onCoverage={() => updateFilters({ view: 'coverage', caseId: '' })} />
+    <Sidebar sources={snapshot.sources} snapshot={snapshot} locale={locale} activeSource={activeSource} onSourceClick={(source) => updateFilters({ source: source.id, view: source.id === 'gdpr-fine-summary' ? 'reference' : 'all', caseId: '' })} onCoverage={() => updateFilters({ view: 'coverage', caseId: '' })} />
     <main className="main-shell">
       <header className="top-header">
         <div className="title-block"><div className="title-line"><span className="title-accent" /><div><h1>{t(locale, 'app.title')}</h1><p>{t(locale, 'app.subtitle')} <span>· {t(locale, 'app.evidenceFirst')}</span></p></div></div><div className="header-meta"><span><i className="live-dot" />{t(locale, 'app.readOnly')}</span><span>{snapshot.sources.length} {t(locale, 'app.sources')}</span><span>{snapshot.meta.coverageCountries} {t(locale, 'app.countries')}</span><span>{t(locale, 'app.dataWindow')} {snapshot.meta.coverageStartYear}—{snapshot.meta.dataAsOf.slice(0, 4)}</span></div></div>
         <div className="header-actions"><button className="ghost-button language-button" onClick={() => updateFilters({ language: locale === 'zh' ? 'en' : 'zh' })}>{t(locale, 'language.switch')}</button><button className="ghost-button theme-button" aria-pressed={theme === 'light'} aria-label={t(locale, theme === 'dark' ? 'theme.toLight' : 'theme.toDark')} onClick={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={15} />{t(locale, theme === 'dark' ? 'theme.toLight' : 'theme.toDark')}</button><button className="ghost-button" onClick={share}><Icon name="share" size={15} />{t(locale, shareStatus)}</button><button className="primary-button" onClick={exportData}><Icon name="download" size={15} />{t(locale, 'action.export')}</button></div>
       </header>
-      <nav className="view-tabs" aria-label={t(locale, 'nav.overview')}>{[['all', 'nav.overview'], ['cases', 'nav.cases'], ['events', 'nav.events'], ['coverage', 'nav.coverage']].map(([value, label]) => <button key={value} className={filters.view === value ? 'tab-active' : ''} onClick={() => updateFilters({ view: value as FilterState['view'], caseId: '' })}>{t(locale, label)}{value === 'coverage' && <span className="tab-alert">{snapshot.conflicts.filter((item) => item.status === 'open').length}</span>}</button>)}</nav>
+      <nav className="view-tabs" aria-label={t(locale, 'nav.overview')}>{[['all', 'nav.overview'], ['cases', 'nav.cases'], ['events', 'nav.events'], ['reference', 'nav.reference'], ['coverage', 'nav.coverage']].map(([value, label]) => <button key={value} className={filters.view === value ? 'tab-active' : ''} onClick={() => updateFilters({ view: value as FilterState['view'], caseId: '' })}>{t(locale, label)}{value === 'coverage' && <span className="tab-alert">{snapshot.conflicts.filter((item) => item.status === 'open').length}</span>}{value === 'reference' && <span className="tab-alert">{snapshot.referenceMeta.recordCount.toLocaleString()}</span>}</button>)}</nav>
       <FilterBar snapshot={snapshot} filters={filters} onChange={updateFilters} onClear={resetFilters} />
       <div className="workspace-intro"><div><span className="eyebrow">{filters.view === 'coverage' ? t(locale, 'section.dataQuality') : filters.view === 'events' ? t(locale, 'section.procedural') : t(locale, 'section.overview')}</span><strong>{activeSource ? `${activeSourceLabel} ${t(locale, 'app.selected')}` : t(locale, 'section.recent')}</strong></div><span>{locale === 'zh' ? '统计日期' : 'Data as of'} <b>{snapshot.meta.dataAsOf}</b> · {t(locale, 'app.lastSuccessful')} <b>{lastSuccessful ?? '—'}</b></span></div>
 
-      {filters.view === 'coverage' ? <div className="coverage-workspace"><CoveragePanel snapshot={snapshot} locale={locale} expanded onToggle={() => updateFilters({ view: 'all' })} /><QualitySummary snapshot={snapshot} locale={locale} /></div> : <>
+      {filters.view === 'coverage' ? <div className="coverage-workspace"><CoveragePanel snapshot={snapshot} locale={locale} expanded onToggle={() => updateFilters({ view: 'all' })} /><QualitySummary snapshot={snapshot} locale={locale} /></div> : filters.view === 'reference' ? <GdprReferencePanel records={filteredReferences} snapshot={snapshot} locale={locale} /> : <>
         <MetricCards metrics={metrics} locale={locale} onSelect={selectMetric} />
-        <div className="content-grid"><div className="main-column"><div className="top-panels"><ActivityList events={filtered.events} snapshot={snapshot} locale={locale} onCase={openCase} /><TrendPanel events={filtered.events} snapshot={snapshot} locale={locale} /></div><CaseTable cases={filtered.cases} snapshot={snapshot} locale={locale} onCase={openCase} /></div><aside className="right-column"><CoveragePanel snapshot={snapshot} locale={locale} onToggle={() => updateFilters({ view: 'coverage' })} /><AttentionPanel snapshot={snapshot} locale={locale} /></aside></div>
+        <div className="content-grid"><div className="main-column"><div className="top-panels"><ActivityList events={filtered.events} snapshot={snapshot} locale={locale} onCase={openCase} /><TrendPanel events={filtered.events} snapshot={snapshot} locale={locale} /></div><CaseTable cases={filtered.cases} snapshot={snapshot} locale={locale} onCase={openCase} />{filters.regulation === 'GDPR' && <GdprReferencePanel records={filteredReferences} snapshot={snapshot} locale={locale} compact />}</div><aside className="right-column"><CoveragePanel snapshot={snapshot} locale={locale} onToggle={() => updateFilters({ view: 'coverage' })} /><AttentionPanel snapshot={snapshot} locale={locale} /></aside></div>
       </>}
     </main>
     <CaseDrawer item={selectedCase} snapshot={snapshot} locale={locale} onClose={closeCase} />

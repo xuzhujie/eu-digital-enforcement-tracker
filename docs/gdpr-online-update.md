@@ -2,40 +2,41 @@
 
 ## 结论
 
-在线更新会更方便，但 GDPR Fine Summary 不能直接变成公开看板的普通 GitHub
-依赖。当前 workbook 来自私有仓库 `lonelyasacloud/GDPR-Fine-Summary`，首版只允许读取固定
-fixed commit `ddd550408a472d40ebca4a74508924eac71d6b5a` 的
-`outputs/20260721_update/GDPR Fine Summary.xlsx`，并在授权本地路径运行：
+现在可以公开，但要公开“经过许可、可追溯的参考层”，而不是把私有 workbook 当作公开构建的运行时依赖。项目采用两层：
+
+1. **公开参考层**：固定 commit `ddd550408a472d40ebca4a74508924eac71d6b5a` 中的
+   `outputs/20260721_update/GDPR Fine Summary.xlsx`，经授权本地导出为
+   `data/gdpr-reference.json`，保留 3,202 条连续 ETid、原始链接、来源快照日期和许可信息。
+2. **官方证据层**：只有通过官方公告、决定或法院文书核验的案件、决定、事件和处罚进入官方统计；参考层不自动变成案件，也不进入罚款合计。
+
+EnforcementTracker 的公开许可标注为 CC BY-NC-SA 4.0，要求署名、非商业使用和相同方式共享；仓库保留 [数据许可说明](../data/GDPR-REFERENCE-LICENSE.md)。这是一项工程发布判断，不替代具体商业场景的法律意见。
+
+## 可复现的公开发布链
+
+授权本地 checkout 存在时运行：
 
 ```bash
 npm run verify:gdpr-private
+npm run export:gdpr-public
+npm run import
+npm run validate
+npm test
+npm run build
 ```
 
-该命令核对 3,202 个 ETid，并且不读取根目录旧表、分年表或其他导出。原始 workbook、逐行派生数据、搜索索引、统计、下载和 CI 制品都不能进入公开构建。
+`verify:gdpr-private` 和 `export:gdpr-public` 只读取固定 Git blob；不读取根目录旧表、分年表或其他导出。导出脚本检查 Sheet1、表头、ETid 唯一性和 ETid-1 至 ETid-3202 的连续覆盖，然后把规范化结果写入已批准的公开 JSON。
 
-## 推荐的两层方案
+GitHub Pages、Pull Request CI 和公开 Actions 只读取仓库内已提交的 `data/gdpr-reference.json`，不 checkout 私有仓库、不需要私有凭证，也不把 workbook 放入缓存、搜索索引、下载或 CI 制品。这样“公开可比较”与“私有原始输入不进入公开构建”可以同时成立。
 
-### 1. 许可确认前：`private-only` 更新
+## 更新与回滚
 
-这是目前最合适的在线化路径：
+以后更新先在有授权的环境生成候选 JSON，再做暂存差异：新增、修改、疑似删除、金额变化、ETid 断号、结构变化和许可变化都进入人工审核。只有审查通过后才提交公开快照；单次缺失不自动删行，失败继续读取上次验证通过的快照。`data/snapshots/last-success.json` 与 `public/data/current-snapshot.json` 保留可回滚的成功状态。
 
-1. 在私有 GDPR 仓库内保留每周一次和人工触发两个入口；不要在公开总库里 checkout 私有仓库。
-2. 私有 workflow 只检查固定路径、commit、表头、ETid 唯一性和 3,202 条基线，并与上一个私有快照比较新增、修改、疑似删除和金额变化。
-3. 失败时保留上一个私有快照；新文件进入人工审核队列，不自动发布。
-4. 产物只留在私有权限范围内，设置短期保留时间；日志不得打印行数据或 workbook 内容。
-5. 公开总库继续只保留独立核实的官方决定，例如 1&1 Telecom 的改判链，不把私有表金额并入公开统计。
-
-这样可以在线获得“定期检查 + 失败回滚 + 审核记录”，同时不把私有数据暴露给公开 Actions、缓存、搜索索引或 Pages。
-
-### 2. CMS 许可和发布范围确认后：受控公开发布
-
-如果以后确认可以公开发布，不建议把私有凭证直接塞进总库 workflow。应由私有仓库先生成一个经过批准的、版本化的公开导出，例如只含允许发布的规范化记录、来源 commit、证据链接、校验 hash 和发布说明；人工审核 Pull Request 后，再由总库读取这个公开 release 或公开 artifact。
-
-公开 workflow 不应拥有私有 workbook 的读取凭证。这样公开构建仍然可复现，也能在发布前审查金额、案号、官方证据和许可证范围。
+公开看板显示两个日期：来源参考快照日期（当前为 2026-07-21）和总库最近成功更新时间。这样用户拿看板与 EnforcementTracker 对比时，能区分“同一来源的不同快照”与“官方案件层口径差异”。
 
 ## 不采用的方案
 
-不采用“公开总库 Actions 使用 PAT 直接 checkout 私有 GDPR 仓库”的方案。它会同时增加凭证泄露、日志/缓存/制品误带原表、权限边界不清和 Actions 分钟消耗的风险；即使页面不展示，原始数据仍可能进入构建链路。
+不采用“公开总库 Actions 使用 PAT 直接 checkout 私有 GDPR 仓库”。这会让凭证、缓存、日志、制品和 Actions 权限边界同时变复杂；页面上隐藏并不能消除公开构建链路泄露原表的风险。
 
 ## Actions 配额策略
 
@@ -46,6 +47,13 @@ npm run verify:gdpr-private
 - 单次刷新有 20 分钟硬上限；
 - 先读取来源指纹和语义 diff；无新增、修改、疑似删除、金额变化、冲突或入口指纹变化时，不安装依赖、不跑测试、不构建、不创建 PR；
 - 公开 CI 只在 Pull Request 或人工触发时运行，避免与 Pages 的主分支构建重复计费；
-- 私有 GDPR workflow 与公开看板分开管理，不能因为公开页面需要更新而反复读取私有表。
+- 公开看板不因页面访问而读取私有表；需要更新时只提交经过审核的公开参考 JSON。
 
 这些限制不会改变当前公开快照，也不会自动购买额外额度。配额重置前，公开版继续读取最近一次成功快照。
+
+## 参考层的展示约束
+
+- 参考表支持 ETid、DPA、国家、年份和公司名检索，原始 ET Link 与 DPA Link 可回溯。
+- 参考记录显示“参考快照”标识，并与官方案件表、官方金额卡分开。
+- 参考行中的金额可以用于逐行对照，但不汇入官方罚款合计；未知金额保留为空，不当作 0。
+- 公开产品不展示私有核验备注，不把原始 workbook 重新上传到 Releases、Artifacts 或 Pages。

@@ -95,6 +95,28 @@ function commonMatch(item: any, snapshot: Snapshot, filters: FilterState, date: 
   return true
 }
 
+function referenceText(record: Snapshot['referenceRecords'][number]) {
+  return [record.etid, record.country, record.authority, record.entity, record.sector, record.violatedArticles, record.violationType, record.description].filter(Boolean).join(' ').toLowerCase()
+}
+
+export function filterReferenceRecords(snapshot: Snapshot, filters: FilterState = DEFAULT_FILTERS) {
+  if (filters.source !== 'all' && filters.source !== 'gdpr-fine-summary') return []
+  if (filters.regulation !== 'all' && filters.regulation !== 'GDPR') return []
+  return (snapshot.referenceRecords ?? []).filter((record) => {
+    if (filters.authority !== 'all' && record.authorityId !== filters.authority) return false
+    if (filters.country !== 'all' && record.countryCode !== filters.country) return false
+    if (filters.status !== 'all') return false
+    if (filters.year !== 'all' && !record.decisionDate?.startsWith(filters.year)) return false
+    if (filters.subject !== 'all') {
+      const entity = snapshot.entities.find((candidate) => candidate.id === filters.subject)
+      const subjectText = [entity?.legalName, entity?.brand, ...(entity?.aliases ?? [])].filter(Boolean).join(' ').toLowerCase()
+      if (!subjectText || !record.entity.toLowerCase().includes(subjectText)) return false
+    }
+    if (filters.query && !referenceText(record).includes(filters.query.toLowerCase())) return false
+    return true
+  })
+}
+
 export function filterSnapshot(snapshot: Snapshot, filters: FilterState = DEFAULT_FILTERS): FilteredView {
   const normalized = { ...DEFAULT_FILTERS, ...filters }
   // Case totals and effective penalty history stay with the case's decision cohort.
@@ -202,5 +224,7 @@ export function exportFiltered(snapshot: Snapshot, filters: FilterState) {
     events: filtered.events,
     remedies: filtered.remedies,
     recalls: filtered.recalls,
+    gdprReferenceMeta: snapshot.referenceMeta,
+    gdprReferenceRecords: filterReferenceRecords(snapshot, normalized),
   }, null, 2)
 }

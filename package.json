@@ -7,6 +7,7 @@
     "dev": "vite",
     "import": "node scripts/import.mjs",
     "verify:gdpr-private": "node scripts/gdpr-private-verify.mjs",
+    "export:gdpr-public": "node scripts/gdpr-public-export.mjs",
     "validate": "node scripts/validate.mjs",
     "test": "node --test tests/*.test.mjs",
     "build": "tsc -b && vite build",

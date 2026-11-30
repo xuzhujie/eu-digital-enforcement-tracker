@@ -174,8 +174,8 @@ jobs:
           body: |
             Automated source refresh.
 
-            - Imports the reviewed DSA decision subset and checks entry fingerprints for all other public checkouts. The private GDPR workbook is intentionally excluded.
-            - The GDPR source remains in the manifest as a blocked private input and is verified only with the local `npm run verify:gdpr-private` command.
+            - Imports the reviewed DSA decision subset and checks entry fingerprints for all public checkouts. The GDPR reference layer is read from the committed `data/gdpr-reference.json` snapshot.
+            - The private GDPR workbook is never checked out by this workflow; `npm run export:gdpr-public` and `npm run verify:gdpr-private` are authorized-local commands used before publishing a reviewed reference snapshot.
             - Includes staging diff, validation, regression tests and production build results.
             - Review suspected deletions, amount changes and open conflicts before merging.
           branch: automation/enforcement-snapshot

@@ -124,6 +124,28 @@ export function buildMetrics(filtered, snapshot) {
   }
 }
 
+function referenceText(record) {
+  return [record.etid, record.country, record.authority, record.entity, record.sector, record.violatedArticles, record.violationType, record.description].filter(Boolean).join(' ').toLowerCase()
+}
+
+export function filterReferenceRecords(snapshot, filters = DEFAULT_FILTERS) {
+  if (filters.source !== 'all' && filters.source !== 'gdpr-fine-summary') return []
+  if (filters.regulation !== 'all' && filters.regulation !== 'GDPR') return []
+  return (snapshot.referenceRecords || []).filter((record) => {
+    if (filters.authority !== 'all' && record.authorityId !== filters.authority) return false
+    if (filters.country !== 'all' && record.countryCode !== filters.country) return false
+    if (filters.status !== 'all') return false
+    if (filters.year !== 'all' && !record.decisionDate?.startsWith(filters.year)) return false
+    if (filters.subject !== 'all') {
+      const entity = snapshot.entities.find((candidate) => candidate.id === filters.subject)
+      const subjectText = [entity?.legalName, entity?.brand, ...(entity?.aliases || [])].filter(Boolean).join(' ').toLowerCase()
+      if (!subjectText || !record.entity.toLowerCase().includes(subjectText)) return false
+    }
+    if (filters.query && !referenceText(record).includes(filters.query.toLowerCase())) return false
+    return true
+  })
+}
+
 export function buildTrendSeries(events, startYear, endYear) {
   const observedYears = events.map((event) => Number(event.date.slice(0, 4))).filter(Number.isFinite)
   const firstYear = Math.min(startYear ?? Math.min(...observedYears, endYear ?? 0), ...observedYears)
@@ -178,6 +200,8 @@ export function exportFiltered(snapshot, filters) {
     events: filtered.events,
     remedies: filtered.remedies,
     recalls: filtered.recalls,
+    gdprReferenceMeta: snapshot.referenceMeta,
+    gdprReferenceRecords: filterReferenceRecords(snapshot, normalized),
   }, null, 2)
 }
 

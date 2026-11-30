@@ -5,6 +5,7 @@ export type RecordKind = 'case' | 'procedure' | 'register' | 'timeline' | 'recal
 export type AmountStage = 'initial' | 'effective'
 export type AmountAllocation = 'exact' | 'joint_unallocated' | 'not_applicable'
 export type Locale = 'zh' | 'en'
+export type ReferenceDatePrecision = 'day' | 'year' | 'unknown'
 
 export interface LocalizedText {
   zh: string
@@ -36,7 +37,8 @@ export interface Source {
   caseCount: number
   note: string
   publicBuild: boolean
-  publicDataPolicy: 'public' | 'private_excluded'
+  publicDataPolicy: 'public' | 'public_reference' | 'private_excluded'
+  publicDataEntry?: string
 }
 
 export interface Authority {
@@ -214,6 +216,48 @@ export interface CoverageGap {
   priority: 'P1' | 'P2' | 'P3'
 }
 
+export interface GdprReferenceRecord {
+  etid: string
+  sourceId: 'gdpr-fine-summary'
+  country: string
+  countryCode: string
+  authority: string
+  authorityId: string
+  decisionDate: string | null
+  datePrecision: ReferenceDatePrecision
+  fineCurrency: 'EUR'
+  fineMinorUnits: number | null
+  fineDisplay: string | null
+  entity: string
+  sector: string
+  violatedArticles: string
+  violationType: string
+  description: string
+  dpaLink: string | null
+  etLink: string
+}
+
+export interface ReferenceLicense {
+  name: string
+  spdx: string
+  url: string
+  attribution: string
+}
+
+export interface ReferenceMeta {
+  datasetId: string
+  sourceId: 'gdpr-fine-summary'
+  sourceUrl: string
+  sourceSnapshotDate: string
+  sourceCommit: string
+  sourcePath: string
+  recordCount: number
+  license: ReferenceLicense
+  attribution: string
+  transformations: string[]
+  note: string
+}
+
 export interface SnapshotMeta {
   snapshotId: string
   generatedAt: string
@@ -242,6 +286,8 @@ export interface Snapshot {
   evidence: Evidence[]
   conflicts: Conflict[]
   coverageGaps: CoverageGap[]
+  referenceMeta: ReferenceMeta
+  referenceRecords: GdprReferenceRecord[]
 }
 
 export interface FilterState {
@@ -254,7 +300,7 @@ export interface FilterState {
   status: string
   year: string
   query: string
-  view: 'all' | 'cases' | 'events' | 'recalls' | 'coverage'
+  view: 'all' | 'cases' | 'events' | 'recalls' | 'reference' | 'coverage'
   caseId: string
 }
 
