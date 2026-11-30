@@ -11,6 +11,13 @@ function fileDigest(filePath) {
   return { bytes: content.byteLength, sha256: crypto.createHash('sha256').update(content).digest('hex') }
 }
 
+export function resolveCheckout(source, root) {
+  const configuredRoot = process.env.SOURCE_ROOT
+  return configuredRoot
+    ? path.resolve(root, configuredRoot, source.id)
+    : source.localCheckout ? path.resolve(root, source.localCheckout) : null
+}
+
 /**
  * Read-only adapter contract for a source checkout. It never imports executable
  * source code and never writes into the checkout; it only fingerprints the
@@ -29,10 +36,7 @@ export function inspectSource(source, root) {
       reason: 'private input is intentionally excluded from the public build',
     }
   }
-  const configuredRoot = process.env.SOURCE_ROOT
-  const checkoutPath = configuredRoot
-    ? path.resolve(root, configuredRoot, source.id)
-    : source.localCheckout ? path.resolve(root, source.localCheckout) : null
+  const checkoutPath = resolveCheckout(source, root)
   const entries = entryList(source.dataEntry).map((relativePath) => {
     const absolutePath = checkoutPath ? path.resolve(checkoutPath, relativePath) : null
     try {

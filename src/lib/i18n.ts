@@ -42,6 +42,7 @@ export const UI = {
   'filter.subject': { zh: '主体', en: 'Subject' },
   'filter.status': { zh: '状态', en: 'Status' },
   'filter.year': { zh: '年份', en: 'Year' },
+  'filter.yearNote': { zh: '案件及罚款按案件决定年份；活动、整改及召回按发生年份。', en: 'Cases and fines use the case decision year; activity, remedies and recalls use the year they occurred.' },
   'filter.all': { zh: '全部', en: 'All' },
   'filter.allRegulations': { zh: '全部法规', en: 'All regulations' },
   'filter.allAuthorities': { zh: '全部机构', en: 'All authorities' },

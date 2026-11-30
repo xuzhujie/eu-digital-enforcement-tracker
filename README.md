@@ -13,14 +13,14 @@ npm run build
 npm run dev
 ```
 
-打开 <http://127.0.0.1:5173>。默认本地 checkout 位置是总库目录的同级目录；导入使用已经核验的 source manifest + normalized seed snapshot，不会修改旧库、部署或远程仓库。
+打开 <http://127.0.0.1:5173>。默认本地 checkout 位置是总库目录的同级目录；导入以已核验的 seed 为底，再合并通过官方证据复核的 DSA 上游记录，不会修改旧库、部署或远程仓库。
 
 ## GitHub 自动化
 
 仓库内置三条 Actions 工作流：
 
-- `.github/workflows/ci.yml`：PR 或手动触发，运行导入、校验、回归测试和生产构建。
-- `.github/workflows/update-dashboard.yml`：每周定时或手动读取 10 个公开来源仓库，先比较入口指纹和语义差异；无变化时跳过依赖安装、测试、构建和 PR，变化时才创建 `automation/enforcement-snapshot` Pull Request；私有 GDPR workbook 永不进入公开 Actions。
+- `.github/workflows/ci.yml`：PR 或手动触发，校验 PR 提交中的快照，运行回归测试和生产构建；不在缺少来源 checkout 时重建快照。
+- `.github/workflows/update-dashboard.yml`：每周定时或手动读取 10 个公开来源仓库，安装锁定的解析依赖后导入、比较入口指纹和语义差异；无变化时跳过测试、构建和 PR，变化时才创建 `automation/enforcement-snapshot` Pull Request；私有 GDPR workbook 永不进入公开 Actions。
 - `.github/workflows/pages.yml`：主分支合并后构建并部署 GitHub Pages；预期地址为 `https://xuzhujie.github.io/eu-digital-enforcement-tracker/`。
 
 公开 CI 只在 Pull Request 或人工触发时运行，避免与 Pages 的主分支构建重复消耗 Actions 分钟。GDPR 私有数据的在线更新边界见 [GDPR 在线更新策略](docs/gdpr-online-update.md)。
@@ -53,7 +53,8 @@ npm run verify:gdpr-private
 
 ## 导入、暂存与回滚
 
-- `npm run import`：对 10 个公开 checkout 做只读入口指纹检查，并明确记录 GDPR 私有输入为 excluded；再把 `data/source-manifest.json` 与 `data/seed-records.json` 规范化到 `public/data/current-snapshot.json`；成功时更新 `data/snapshots/last-success.json`，失败或部分失败时只写 `data/snapshots/last-attempt.json`，保留上个成功快照。
+- `npm run import`：对 10 个公开 checkout 做只读入口指纹检查，并明确记录 GDPR 私有输入为 excluded；再把 `data/source-manifest.json`、`data/seed-records.json` 与通过官方证据交叉验证的 DSA 增量规范化到 `public/data/current-snapshot.json`；成功时更新 `data/snapshots/last-success.json`，失败或部分失败时只写 `data/snapshots/last-attempt.json`，保留上个成功快照。
+- DSA 仅解析 `src/data/cases.ts` 的数据结构，永不执行上游代码。审核规则见 [DSA 增量导入](docs/dsa-incremental-import.md)。待审记录不计入案件/金额。
 - `npm run import -- --fail=dma`：模拟来源同步失败；DMA 的上个成功记录继续可读并标成 `stale`，其他来源继续生成新快照。
 - `npm run validate`：检查 11 个来源、案件身份、货币最小单位、证据链接、事件归属和未知金额。
 - `npm test`：运行合同、导入回归、金额去重、URL 筛选/导出和覆盖文档测试。
