@@ -31,3 +31,9 @@ test('GDPR online update policy keeps private raw data outside the public build'
   assert.match(policy, /human|人工|review|审核/i)
   assert.match(policy, /secret|凭证/i)
 })
+
+test('manual snapshot dry run cannot open an update PR', () => {
+  const update = read('.github/workflows/update-dashboard.yml')
+  assert.match(update, /dry_run:\s*\n\s+description:[^\n]+\n\s+type: boolean\n\s+default: false/)
+  assert.match(update, /name: Open update pull request\n\s+if:[^\n]*changed == 'true' && !inputs\.dry_run/)
+})

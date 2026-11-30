@@ -2,6 +2,11 @@ name: Update enforcement snapshot
 
 on:
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Verify checkout and import without opening an update pull request
+        type: boolean
+        default: false
   schedule:
     # Weekly refresh is enough for the evidence-first MVP. Use workflow_dispatch
     # for a source-specific urgent refresh after reviewing the source change.
@@ -160,7 +165,7 @@ jobs:
         run: npm run build
 
       - name: Open update pull request
-        if: steps.change.outputs.changed == 'true'
+        if: steps.change.outputs.changed == 'true' && !inputs.dry_run
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
