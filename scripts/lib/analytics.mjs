@@ -79,14 +79,21 @@ function matchesCommon(item, snapshot, filters, date = item.decisionDate ?? item
 
 export function filterSnapshot(snapshot, filters = DEFAULT_FILTERS) {
   const normalized = { ...DEFAULT_FILTERS, ...filters }
-  const cases = snapshot.cases.filter((item) => matchesCommon(item, snapshot, normalized))
-  const procedures = snapshot.procedures.filter((item) => matchesCommon(item, snapshot, normalized, item.decisionDate ?? snapshot.events.find((event) => event.procedureId === item.id)?.date ?? ''))
+  // Case totals and effective penalty history stay with the case's decision cohort.
+  // Activity follows its own date but inherits the parent's non-date filters.
+  const activityFilters = { ...normalized, year: 'all' }
+  const inYear = (date) => normalized.year === 'all' || date.startsWith(normalized.year)
+  const matchingCases = snapshot.cases.filter((item) => matchesCommon(item, snapshot, activityFilters, ''))
+  const matchingProcedures = snapshot.procedures.filter((item) => matchesCommon(item, snapshot, activityFilters, ''))
+  const cases = matchingCases.filter((item) => inYear(item.decisionDate ?? ''))
+  const procedures = matchingProcedures.filter((item) => inYear(item.decisionDate ?? snapshot.events.find((event) => event.procedureId === item.id)?.date ?? ''))
   const caseIds = new Set(cases.map((item) => item.id))
-  const procedureIds = new Set(procedures.map((item) => item.id))
+  const activityCaseIds = new Set(matchingCases.map((item) => item.id))
+  const activityProcedureIds = new Set(matchingProcedures.map((item) => item.id))
   const decisions = snapshot.decisions.filter((item) => caseIds.has(item.caseId))
   const penalties = snapshot.penalties.filter((item) => caseIds.has(item.caseId))
-  const events = snapshot.events.filter((item) => (item.caseId && caseIds.has(item.caseId)) || (item.procedureId && procedureIds.has(item.procedureId)))
-  const remedies = snapshot.remedies.filter((item) => caseIds.has(item.caseId))
+  const events = snapshot.events.filter((item) => inYear(item.date) && ((item.caseId && activityCaseIds.has(item.caseId)) || (item.procedureId && activityProcedureIds.has(item.procedureId))))
+  const remedies = snapshot.remedies.filter((item) => inYear(item.date) && activityCaseIds.has(item.caseId))
   const recalls = snapshot.recalls.filter((item) => {
     if (normalized.source !== 'all' && item.sourceId !== normalized.source) return false
     if (normalized.regulation !== 'all' && !['CRA', 'GPSR'].includes(normalized.regulation)) return false

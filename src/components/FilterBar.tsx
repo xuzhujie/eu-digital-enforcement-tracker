@@ -7,7 +7,7 @@ export function FilterBar({ snapshot, filters, onChange, onClear }: { snapshot: 
   const authorities = snapshot.authorities.sort((a, b) => authorityName(snapshot, locale, a).localeCompare(authorityName(snapshot, locale, b)))
   const countries = [...new Map(snapshot.cases.map((item) => [item.countryCode, { code: item.countryCode, label: countryName(locale, item.country) }])).values()].sort((a, b) => a.label.localeCompare(b.label))
   const subjects = snapshot.entities.filter((entity) => entity.id !== 'connected-products').sort((a, b) => entityName(snapshot, locale, a).localeCompare(entityName(snapshot, locale, b)))
-  const years = [...new Set([...snapshot.cases.map((item) => item.decisionDate?.slice(0, 4)), ...snapshot.events.map((item) => item.date.slice(0, 4))].filter(Boolean))].sort().reverse()
+  const years = [...new Set([...snapshot.cases.map((item) => item.decisionDate?.slice(0, 4)), ...snapshot.events.map((item) => item.date.slice(0, 4)), ...snapshot.remedies.map((item) => item.date.slice(0, 4)), ...snapshot.recalls.map((item) => item.date.slice(0, 4))].filter(Boolean))].sort().reverse()
   const activeCount = Object.entries(filters).filter(([key, value]) => !['view', 'caseId', 'query', 'language'].includes(key) && value && value !== 'all').length + (filters.query ? 1 : 0)
   const regulations = [...new Set(snapshot.legalBases.map((item) => item.family))].sort()
   const regulationLabels = Object.fromEntries(regulations.map((family) => [family, regulationLabel(locale, family)]))
@@ -22,6 +22,7 @@ export function FilterBar({ snapshot, filters, onChange, onClear }: { snapshot: 
       <Select locale={locale} label={t(locale, 'filter.status')} allLabel={t(locale, 'filter.allStatuses')} value={filters.status} onChange={(value) => onChange({ status: value })} options={['all', 'final', 'appeal', 'adjusted', 'under_review', 'remedy', 'closed']} />
       <Select locale={locale} label={t(locale, 'filter.year')} allLabel={t(locale, 'filter.allYears')} value={filters.year} onChange={(value) => onChange({ year: value })} options={['all', ...years as string[]]} />
     </div>
+    {filters.year !== 'all' && <small className="panel-note">{t(locale, 'filter.yearNote')}</small>}
   </section>
 }
 

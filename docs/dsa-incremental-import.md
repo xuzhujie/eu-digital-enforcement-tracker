@@ -17,3 +17,12 @@
 ### 第二条真实记录：Temu
 
 以同一规则接入 Temu：2026-05-28 第 34 条 €200m 罚款、2026-10-26 整改方案获批。获批不等于实施完成，也不等于又有罚款。2026-11-17 第 35 条措施初步认定不计入罚款；当前上游案件行未包含该事件，因此未为它生成公开案件或决定。CPC 程序也不并入 DSA。以只有 X + AliExpress 为对照，加入 Temu 后 DSA 正式案件从 2 到 3，罚款从 €670m 到 €870m；重跑不变。
+
+## Dashboard year filter
+
+Cases, linked decisions and penalties use the case decision-year cohort. The
+fine total represents the known effective amount for that cohort, not cash
+collected or a sum of amounts announced in that calendar year. Events, remedies
+and recalls use their own dates. As a result, an activity in a filtered JSON
+export can refer to a case outside the filtered `cases` array. The dashboard
+still opens that case from the full snapshot and shows its entire history.
