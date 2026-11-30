@@ -60,22 +60,21 @@
     "sourceId": "cpc",
     "adapter": "read-only-entry-fingerprint",
     "checkout": "../CPC-enforcement-tracker",
-    "ok": true,
+    "ok": false,
     "entries": [
       {
         "path": "src/data/cases.ts",
         "exists": true,
-        "bytes": 24515,
-        "sha256": "070b6d1bf559b78210c7d07463c8d127490d9d24c2069bcfdcc5bf6787272fa1"
+        "bytes": 14381,
+        "sha256": "bc13075a92a9258ff7651396dbf0120e4d0aa5a94a05ff5bf8881b74c55d4ec3"
       },
       {
         "path": "src/data/memberStateDecisions.ts",
-        "exists": true,
-        "bytes": 6176,
-        "sha256": "1b804592a18257166de435373054ca31088314ca732c1bc66e303d9f731597bf"
+        "exists": false,
+        "reason": "ENOENT: no such file or directory, stat '/home/runner/work/eu-digital-enforcement-tracker/eu-digital-enforcement-tracker/sources/cpc/src/data/memberStateDecisions.ts'"
       }
     ],
-    "contentHash": "6310392ec0516384e2e0814a4a71e7a0207521b507f35285f38319481d64757b"
+    "contentHash": "c593880dc3e0161e5de6522efc4ece263b3044adaff3d6601e5759c91655d30c"
   },
   {
     "sourceId": "ai-act",
@@ -86,8 +85,8 @@
       {
         "path": "src/data/source-snapshot.json",
         "exists": true,
-        "bytes": 5961,
-        "sha256": "af6eef49a26222ec23aca769c2feeb522c23713bba027dbd4398e70b4a8adf97"
+        "bytes": 7871,
+        "sha256": "3c6fdaeff2cdad56185a12acedb6e6ae409af61f531dddd7db9a903e6793ea14"
       },
       {
         "path": "src/data/seed.ts",
@@ -96,7 +95,7 @@
         "sha256": "f337c14440079377650d3f440af47aaf808b3bd382aad85b276e8e3b3b218392"
       }
     ],
-    "contentHash": "14cb1c2ef02db5d490822300baa26cf6f9479915933a22a48d2f751e78a11308"
+    "contentHash": "83288af7e33b940931c2eb491e29bd6d7d5a146dd3b0880f0b7e593d1852bc7b"
   },
   {
     "sourceId": "dma",
@@ -107,17 +106,17 @@
       {
         "path": "src/data/cases.ts",
         "exists": true,
-        "bytes": 14178,
-        "sha256": "3efa36c38b8762fec20a8e574145144c985b0e0142daa5ede9b400ec80099d72"
+        "bytes": 14582,
+        "sha256": "c67eab24f8e375cae05697465f7b1dd5b3b2310767b77ccf637091298b7cb2f6"
       },
       {
         "path": "public/data/updates.json",
         "exists": true,
         "bytes": 969,
-        "sha256": "c23bdd88d181350110e3c7a71f5145260e477b3181c59f28a7debeac2fc8d6f9"
+        "sha256": "eb5d4544a7a86312763873ed5fec99bcf456d961978e697722e16b95573186d2"
       }
     ],
-    "contentHash": "d65db8a10ff812c58bb0db10750f43c351382ddfe20fc355cb3093ea22c2f5b1"
+    "contentHash": "2d69ad4a780094e4be482a5ccb7878b4487e3c65a8c7d6e6f866e5bf56745949"
   },
   {
     "sourceId": "dsa",
