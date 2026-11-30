@@ -64,7 +64,7 @@ export function normalizeSeed(seed = loadSeed(), manifest = loadManifest(), opti
       snapshotHash: 'pending',
       ...(options.previousSnapshotId ? { previousSnapshotId: options.previousSnapshotId } : {}),
     },
-    translations: loadTranslations(),
+    translations: options.translations ?? loadTranslations(),
     sources: manifest.map((source) => ({ publicBuild: true, publicDataPolicy: 'public', ...source })),
     authorities: seed.authorities ?? [],
     entities: seed.entities ?? [],
@@ -192,8 +192,25 @@ export function computeDiff(previous, next) {
   return { added, modified, suspectedDeleted, amountChanges, conflicts }
 }
 
-export function importSnapshot({ failSourceIds = [], previous = null, generatedAt } = {}) {
-  const base = normalizeSeed(loadSeed(), loadManifest(), { generatedAt })
+export function importSnapshot({ failSourceIds = [], previous = null, generatedAt, dsa } = {}) {
+  const seed = loadSeed()
+  const manifest = loadManifest()
+  const translations = loadTranslations()
+  if (dsa) {
+    for (const [key, rows] of Object.entries(dsa.rows)) seed[key] = [...(seed[key] ?? []), ...rows]
+    translations.records.cases = { ...translations.records.cases, ...dsa.texts }
+    const source = manifest.find(source => source.id === 'dsa')
+    if (dsa.state !== 'excluded') {
+      source.loadedRecordCount = seed.cases.filter(row => row.sourceIds.includes('dsa')).length +
+        seed.procedures.filter(row => row.sourceIds.includes('dsa')).length
+      source.caseCount = seed.cases.filter(row => row.sourceIds.includes('dsa')).length
+      source.note = dsa.state === 'stale' ? 'DSA 上游读取或校验失败；保留上次已核实记录。'
+        : 'DSA 已接入经官方证据复核的子集；其余上游记录不代表已入库。'
+      source.status = dsa.state === 'stale' ? 'stale' : 'limited'
+    }
+  }
+  const base = normalizeSeed(seed, manifest, { generatedAt, translations,
+    importStatus: dsa?.state === 'stale' ? 'partial' : 'success' })
   const snapshot = failSourceIds.length ? mergeFailedSources(base, previous, failSourceIds) : base
   const validation = validateSnapshot(snapshot)
   if (!validation.ok) throw new Error(validation.errors.join('; '))

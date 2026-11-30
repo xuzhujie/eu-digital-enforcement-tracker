@@ -101,7 +101,10 @@ jobs:
           node-version: 20
           cache: npm
 
-      - name: Import and stage source fingerprints
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Import reviewed rows and stage source fingerprints
         env:
           SOURCE_ROOT: sources
         run: npm run import
@@ -144,10 +147,6 @@ jobs:
           }
           NODE
 
-      - name: Install dependencies
-        if: steps.change.outputs.changed == 'true'
-        run: npm ci
-
       - name: Validate data contract
         if: steps.change.outputs.changed == 'true'
         run: npm run validate
@@ -170,7 +169,7 @@ jobs:
           body: |
             Automated source refresh.
 
-            - Runs the read-only adapter checks for the ten public source checkouts; the private GDPR workbook is intentionally excluded.
+            - Imports the reviewed DSA decision subset and checks entry fingerprints for all other public checkouts. The private GDPR workbook is intentionally excluded.
             - The GDPR source remains in the manifest as a blocked private input and is verified only with the local `npm run verify:gdpr-private` command.
             - Includes staging diff, validation, regression tests and production build results.
             - Review suspected deletions, amount changes and open conflicts before merging.

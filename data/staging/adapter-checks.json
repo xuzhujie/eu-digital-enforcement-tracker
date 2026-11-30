@@ -138,7 +138,13 @@
         "sha256": "5d7ce26264e035a89c2521a98431e1652cb8245a4eed0990d92aacd33d5bbb17"
       }
     ],
-    "contentHash": "65f3ef3f7dc087b8137cfa9d65bef2061d0bc85f3f192401ecee3b2dafa6b371"
+    "contentHash": "65f3ef3f7dc087b8137cfa9d65bef2061d0bc85f3f192401ecee3b2dafa6b371",
+    "ingestion": {
+      "state": "reviewed_subset",
+      "reason": null,
+      "accepted": 1,
+      "pendingCount": 8
+    }
   },
   {
     "sourceId": "eprivacy",

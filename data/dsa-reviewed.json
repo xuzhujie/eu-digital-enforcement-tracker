@@ -1,0 +1,28 @@
+{
+  "ec-aliexpress-2024": {
+    "brand": "AliExpress",
+    "verifiedAt": "2026-11-30",
+    "fine": {
+      "date": "2026-07-20",
+      "eurMillions": 550,
+      "url": "https://cyprus.representation.ec.europa.eu/news/commission-fines-aliexpress-eur550-million-breaching-digital-services-act-2026-07-20_en"
+    },
+    "opening": {
+      "date": "2024-03-14",
+      "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_24_1485"
+    },
+    "commitment": {
+      "date": "2025-06-18",
+      "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_25_1551"
+    },
+    "title": {
+      "zh": "AliExpress：非法商品系统性风险",
+      "en": "AliExpress: systemic risks from illegal products"
+    },
+    "summary": {
+      "zh": "欧委会就非法商品系统性风险的评估和缓解不足作出不合规决定；2025 年绑定承诺覆盖其他事项，不是第二笔罚款。上诉及履行结果未核实。",
+      "en": "The Commission decided that AliExpress had not adequately assessed and mitigated systemic risks from illegal products. The 2025 binding commitments concerned other issues and are not a second fine. Appeal and implementation outcomes are unverified."
+    },
+    "articles": "34–35"
+  }
+}

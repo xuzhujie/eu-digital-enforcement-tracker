@@ -1,12 +1,12 @@
 {
   "meta": {
-    "snapshotId": "snapshot-1f0e7cdd0561babc",
-    "generatedAt": "2026-11-29T07:02:03.061Z",
+    "snapshotId": "snapshot-52c4ea8b8ea896a8",
+    "generatedAt": "2026-11-30T06:09:05.462Z",
     "dataAsOf": "2026-11-21",
     "coverageCountries": 27,
     "coverageStartYear": 2018,
     "importStatus": "success",
-    "snapshotHash": "1f0e7cdd0561babc"
+    "snapshotHash": "52c4ea8b8ea896a8"
   },
   "translations": {
     "records": {
@@ -437,6 +437,16 @@
           "identityNote": {
             "zh": "成员国主管机关 + source rawRecordId；不因 CPC/法源多个标签重复计数。",
             "en": "Member State authority + source rawRecordId; CPC and multiple legal labels do not create duplicate counts."
+          }
+        },
+        "dsa-upstream-ec-aliexpress-2024": {
+          "title": {
+            "zh": "AliExpress：非法商品系统性风险",
+            "en": "AliExpress: systemic risks from illegal products"
+          },
+          "summary": {
+            "zh": "欧委会就非法商品系统性风险的评估和缓解不足作出不合规决定；2025 年绑定承诺覆盖其他事项，不是第二笔罚款。上诉及履行结果未核实。",
+            "en": "The Commission decided that AliExpress had not adequately assessed and mitigated systemic risks from illegal products. The 2025 binding commitments concerned other issues and are not a second fine. Appeal and implementation outcomes are unverified."
           }
         }
       },
@@ -1305,15 +1315,15 @@
       "dataEntry": "src/data/cases.ts; src/data/exports.ts",
       "license": "未声明（本地 checkout 无 LICENSE）",
       "updateMethod": "只读适配 DSA cases/events/sources；复用事件、决定和 evidence 结构",
-      "status": "connected",
+      "status": "limited",
       "scope": "欧委会 DSA 程序、决定、DSC、平台与 CJEU/法院关联证据",
       "coverageClass": "现有来源覆盖",
       "lastSuccessfulAt": "2026-11-20",
       "fetchedAt": "2026-11-29",
       "recordCount": 20,
-      "loadedRecordCount": 2,
+      "loadedRecordCount": 3,
       "caseCount": 2,
-      "note": "X 的整改是原案事件；Grok 作为独立程序，不并入 X 罚款。"
+      "note": "DSA 已接入经官方证据复核的子集；其余上游记录不代表已入库。"
     },
     {
       "publicBuild": true,
@@ -1603,6 +1613,12 @@
       "aliases": [
         "IoT products"
       ]
+    },
+    {
+      "id": "dsa-upstream-ec-aliexpress-2024-entity",
+      "legalName": "AliExpress",
+      "brand": "AliExpress",
+      "aliases": []
     }
   ],
   "legalBases": [
@@ -1733,6 +1749,14 @@
       "provision": "Regulation (EU) 2023/2854",
       "jurisdiction": "EU",
       "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R2854"
+    },
+    {
+      "id": "dsa-upstream-ec-aliexpress-2024-legal",
+      "label": "DSA Arts. 34–35",
+      "family": "DSA",
+      "provision": "Regulation (EU) 2022/2065, Articles 34–35",
+      "jurisdiction": "EU",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj"
     }
   ],
   "cases": [
@@ -1960,6 +1984,44 @@
         "evidence-shein-france"
       ],
       "identityNote": "成员国主管机关 + source rawRecordId；不因 CPC/法源多个标签重复计数。"
+    },
+    {
+      "recordKind": "case",
+      "id": "dsa-upstream-ec-aliexpress-2024",
+      "sourceIds": [
+        "dsa"
+      ],
+      "authorityId": "ec",
+      "country": "European Union",
+      "countryCode": "EU",
+      "entityId": "dsa-upstream-ec-aliexpress-2024-entity",
+      "title": "AliExpress：非法商品系统性风险",
+      "officialReference": null,
+      "rawRecordId": "ec-aliexpress-2024",
+      "rawPath": "src/data/cases.ts",
+      "status": "remedy",
+      "legalBasisIds": [
+        "dsa-upstream-ec-aliexpress-2024-legal"
+      ],
+      "decisionDate": "2026-07-20",
+      "publicationDate": "2026-07-20",
+      "verifiedAt": "2026-11-30",
+      "summary": "欧委会就非法商品系统性风险的评估和缓解不足作出不合规决定；2025 年绑定承诺覆盖其他事项，不是第二笔罚款。上诉及履行结果未核实。",
+      "initialAmountIds": [
+        "dsa-upstream-ec-aliexpress-2024-fine"
+      ],
+      "eventIds": [
+        "dsa-upstream-ec-aliexpress-2024-opening",
+        "dsa-upstream-ec-aliexpress-2024-commitments",
+        "dsa-upstream-ec-aliexpress-2024-decision"
+      ],
+      "evidenceIds": [
+        "dsa-upstream-ec-aliexpress-2024-evidence-opening",
+        "dsa-upstream-ec-aliexpress-2024-evidence-commitments",
+        "dsa-upstream-ec-aliexpress-2024-evidence-fine"
+      ],
+      "publicOrigin": "source_snapshot",
+      "identityNote": "EC + upstream record ID; legal addressee and official docket not established by the cited notice."
     }
   ],
   "procedures": [
@@ -2244,6 +2306,30 @@
       "evidenceIds": [
         "evidence-shein-france"
       ]
+    },
+    {
+      "id": "dsa-upstream-ec-aliexpress-2024-fine-decision",
+      "caseId": "dsa-upstream-ec-aliexpress-2024",
+      "kind": "decision",
+      "date": "2026-07-20",
+      "label": "€550m 罚款决定",
+      "amountIds": [
+        "dsa-upstream-ec-aliexpress-2024-fine"
+      ],
+      "evidenceIds": [
+        "dsa-upstream-ec-aliexpress-2024-evidence-fine"
+      ]
+    },
+    {
+      "id": "dsa-upstream-ec-aliexpress-2024-commitment-decision",
+      "caseId": "dsa-upstream-ec-aliexpress-2024",
+      "kind": "remedy",
+      "date": "2025-06-18",
+      "label": "承诺具有约束力",
+      "amountIds": [],
+      "evidenceIds": [
+        "dsa-upstream-ec-aliexpress-2024-evidence-commitments"
+      ]
     }
   ],
   "penalties": [
@@ -2367,6 +2453,24 @@
       "currentStatus": "final",
       "sourceIds": [
         "cpc"
+      ]
+    },
+    {
+      "id": "dsa-upstream-ec-aliexpress-2024-fine",
+      "caseId": "dsa-upstream-ec-aliexpress-2024",
+      "amount": {
+        "currency": "EUR",
+        "minorUnits": 55000000000,
+        "display": "€550m",
+        "stage": "initial",
+        "countable": true,
+        "allocationStatus": "exact",
+        "label": "Commission fine decision"
+      },
+      "decisionDate": "2026-07-20",
+      "currentStatus": "remedy",
+      "sourceIds": [
+        "dsa"
       ]
     }
   ],
@@ -2591,6 +2695,39 @@
       "evidenceIds": [
         "evidence-data-act-authority"
       ]
+    },
+    {
+      "id": "dsa-upstream-ec-aliexpress-2024-opening",
+      "caseId": "dsa-upstream-ec-aliexpress-2024",
+      "date": "2024-03-14",
+      "label": "启动 DSA 正式程序",
+      "kind": "procedure",
+      "description": "",
+      "evidenceIds": [
+        "dsa-upstream-ec-aliexpress-2024-evidence-opening"
+      ]
+    },
+    {
+      "id": "dsa-upstream-ec-aliexpress-2024-commitments",
+      "caseId": "dsa-upstream-ec-aliexpress-2024",
+      "date": "2025-06-18",
+      "label": "承诺具有约束力",
+      "kind": "remedy",
+      "description": "",
+      "evidenceIds": [
+        "dsa-upstream-ec-aliexpress-2024-evidence-commitments"
+      ]
+    },
+    {
+      "id": "dsa-upstream-ec-aliexpress-2024-decision",
+      "caseId": "dsa-upstream-ec-aliexpress-2024",
+      "date": "2026-07-20",
+      "label": "€550m 罚款决定",
+      "kind": "decision",
+      "description": "",
+      "evidenceIds": [
+        "dsa-upstream-ec-aliexpress-2024-evidence-fine"
+      ]
     }
   ],
   "remedies": [
@@ -2612,6 +2749,16 @@
       "date": "2026-09-17",
       "evidenceIds": [
         "evidence-solocal-closure"
+      ]
+    },
+    {
+      "id": "dsa-upstream-ec-aliexpress-2024-commitment-measure",
+      "caseId": "dsa-upstream-ec-aliexpress-2024",
+      "label": "承诺具有约束力",
+      "status": "binding",
+      "date": "2025-06-18",
+      "evidenceIds": [
+        "dsa-upstream-ec-aliexpress-2024-evidence-commitments"
       ]
     }
   ],
@@ -2862,6 +3009,36 @@
       "pageOrParagraph": "authority and complaints",
       "excerpt": "Authority and complaint route coverage; no public case promoted.",
       "verifiedAt": "2026-11-21",
+      "status": "verified"
+    },
+    {
+      "id": "dsa-upstream-ec-aliexpress-2024-evidence-opening",
+      "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_24_1485",
+      "publishedDate": "2024-03-14",
+      "title": "Commission opens formal DSA proceedings against AliExpress",
+      "publisher": "European Commission",
+      "excerpt": "",
+      "verifiedAt": "2026-11-30",
+      "status": "verified"
+    },
+    {
+      "id": "dsa-upstream-ec-aliexpress-2024-evidence-commitments",
+      "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_25_1551",
+      "publishedDate": "2025-06-18",
+      "title": "Commission makes AliExpress commitments binding",
+      "publisher": "European Commission",
+      "excerpt": "",
+      "verifiedAt": "2026-11-30",
+      "status": "verified"
+    },
+    {
+      "id": "dsa-upstream-ec-aliexpress-2024-evidence-fine",
+      "url": "https://cyprus.representation.ec.europa.eu/news/commission-fines-aliexpress-eur550-million-breaching-digital-services-act-2026-07-20_en",
+      "publishedDate": "2026-07-20",
+      "title": "Commission fines AliExpress under the DSA",
+      "publisher": "European Commission",
+      "excerpt": "",
+      "verifiedAt": "2026-11-30",
       "status": "verified"
     }
   ],
