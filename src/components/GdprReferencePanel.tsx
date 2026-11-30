@@ -16,13 +16,13 @@ export function GdprReferencePanel({ records, snapshot, locale, compact = false 
   return <section className={`panel gdpr-reference-panel ${compact ? 'reference-compact' : ''}`}>
     <div className="panel-heading"><div><span className="orange-bar" /><h2>{t(locale, 'reference.title')}</h2><span className="table-count">{records.length.toLocaleString()} {t(locale, 'reference.visible')}</span></div><span className="panel-note">{t(locale, 'reference.snapshot')}</span></div>
     <div className="reference-notice">
-      <div><strong>{t(locale, 'reference.description')}</strong><span>{meta.note}</span></div>
+      <div><strong>{t(locale, 'reference.description')}</strong><span>{t(locale, 'reference.sourceNote')}</span></div>
       <div className="reference-links"><a href={meta.sourceUrl} target="_blank" rel="noreferrer">{t(locale, 'reference.source')}</a><span>{t(locale, 'reference.license')}</span><span>{t(locale, 'reference.attribution')}</span><span>{t(locale, 'reference.officialSeparate')}</span></div>
     </div>
     <div className="reference-summary"><div><span>{t(locale, 'reference.visible')}</span><strong>{records.length.toLocaleString()}</strong></div><div><span>{t(locale, 'reference.snapshot')}</span><strong>{meta.sourceSnapshotDate}</strong></div><div><span>{t(locale, 'reference.license')}</span><strong>CC BY-NC-SA</strong></div></div>
     <div className="table-scroll reference-table-scroll"><table><thead><tr><th>{t(locale, 'reference.etid')}</th><th>{t(locale, 'reference.date')}</th><th>{t(locale, 'reference.dpa')}</th><th>{t(locale, 'reference.entity')}</th><th>{t(locale, 'reference.sector')}</th><th>{t(locale, 'reference.articles')}</th><th>{t(locale, 'reference.fine')}</th><th /></tr></thead><tbody>{rows.map((record) => <tr key={record.etid}>
       <td><a className="mono reference-etid" href={record.etLink} target="_blank" rel="noreferrer">{record.etid}</a></td>
-      <td><span className="mono">{record.decisionDate ?? '—'}{record.datePrecision === 'year' && <small className="reference-precision">year</small>}</span></td>
+      <td><span className="mono">{record.decisionDate ?? '—'}{record.datePrecision === 'year' && <small className="reference-precision">{t(locale, 'reference.yearOnly')}</small>}</span></td>
       <td>{record.authority}</td>
       <td><strong>{record.entity || '—'}</strong></td>
       <td>{record.sector || '—'}</td>
