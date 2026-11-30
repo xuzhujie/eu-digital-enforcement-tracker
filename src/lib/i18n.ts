@@ -28,6 +28,8 @@ export const UI = {
   'language.switch': { zh: 'EN', en: '中文' },
   'language.translation': { zh: '中文译文', en: 'English rendering' },
   'language.original': { zh: '原文链接', en: 'Original source' },
+  'theme.toLight': { zh: '浅色', en: 'Light' },
+  'theme.toDark': { zh: '深色', en: 'Dark' },
   'nav.overview': { zh: '总览', en: 'Overview' },
   'nav.cases': { zh: '案件', en: 'Cases' },
   'nav.events': { zh: '事件', en: 'Events' },

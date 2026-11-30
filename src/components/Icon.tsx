@@ -1,6 +1,6 @@
 import type { ReactNode, SVGProps } from 'react'
 
-type IconName = 'grid' | 'database' | 'search' | 'share' | 'download' | 'arrow' | 'cases' | 'events' | 'fine' | 'shield' | 'clock' | 'external' | 'close' | 'chevron' | 'filter' | 'refresh' | 'warning' | 'layers' | 'check'
+type IconName = 'grid' | 'database' | 'search' | 'share' | 'download' | 'arrow' | 'cases' | 'events' | 'fine' | 'shield' | 'clock' | 'external' | 'close' | 'chevron' | 'filter' | 'refresh' | 'warning' | 'layers' | 'check' | 'sun' | 'moon'
 
 const paths: Record<IconName, ReactNode> = {
   grid: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>,
@@ -22,6 +22,8 @@ const paths: Record<IconName, ReactNode> = {
   warning: <><path d="m12 3 9 17H3L12 3Z" /><path d="M12 9v4M12 16h.01" /></>,
   layers: <><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5" /><path d="m3 16 9 5 9-5" /></>,
   check: <path d="m5 12 4 4L19 6" />,
+  sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" /></>,
+  moon: <path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.5 8.5 0 1 0 20.5 15.2Z" />,
 }
 
 export function Icon({ name, size = 18, ...props }: SVGProps<SVGSVGElement> & { name: IconName; size?: number }) {

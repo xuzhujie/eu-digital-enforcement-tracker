@@ -13,11 +13,25 @@ import { TrendPanel } from './components/TrendPanel'
 import { recordText, sourceText, t } from './lib/i18n'
 
 type LoadState = { status: 'loading' } | { status: 'ready'; snapshot: Snapshot } | { status: 'error'; message: string }
+type Theme = 'dark' | 'light'
+
+const THEME_STORAGE_KEY = 'eu-enforcement-theme'
+
+function getInitialTheme(): Theme {
+  try {
+    const stored = window.localStorage.getItem(THEME_STORAGE_KEY)
+    if (stored === 'dark' || stored === 'light') return stored
+  } catch {
+    // Storage can be unavailable in privacy-restricted browsing contexts.
+  }
+  return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+}
 
 export default function App() {
   const [loadState, setLoadState] = useState<LoadState>({ status: 'loading' })
   const [filters, setFilters] = useState<FilterState>(() => parseQuery(window.location.search))
   const [shareStatus, setShareStatus] = useState('action.share')
+  const [theme, setTheme] = useState<Theme>(getInitialTheme)
   const locale: Locale = filters.language ?? 'zh'
 
   useEffect(() => {
@@ -34,6 +48,15 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = locale === 'en' ? 'en' : 'zh-CN'
   }, [locale])
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme)
+    } catch {
+      // Keep the in-memory toggle working when persistence is unavailable.
+    }
+  }, [theme])
 
   if (loadState.status === 'loading') return <div className="loading-shell"><div className="loading-mark"><Icon name="layers" size={28} /></div><strong>{t(locale, 'app.loading')}</strong><span>{t(locale, 'app.loadingSub')}</span></div>
   if (loadState.status === 'error') return <div className="loading-shell error-shell"><div className="loading-mark"><Icon name="warning" size={28} /></div><strong>{t(locale, 'app.unavailable')}</strong><span>{loadState.message}</span><code>{t(locale, 'app.runImport')}</code></div>
@@ -79,7 +102,7 @@ export default function App() {
     <main className="main-shell">
       <header className="top-header">
         <div className="title-block"><div className="title-line"><span className="title-accent" /><div><h1>{t(locale, 'app.title')}</h1><p>{t(locale, 'app.subtitle')} <span>· {t(locale, 'app.evidenceFirst')}</span></p></div></div><div className="header-meta"><span><i className="live-dot" />{t(locale, 'app.readOnly')}</span><span>{snapshot.sources.length} {t(locale, 'app.sources')}</span><span>{snapshot.meta.coverageCountries} {t(locale, 'app.countries')}</span><span>{t(locale, 'app.dataWindow')} {snapshot.meta.coverageStartYear}—{snapshot.meta.dataAsOf.slice(0, 4)}</span></div></div>
-        <div className="header-actions"><button className="ghost-button language-button" onClick={() => updateFilters({ language: locale === 'zh' ? 'en' : 'zh' })}>{t(locale, 'language.switch')}</button><button className="ghost-button" onClick={share}><Icon name="share" size={15} />{t(locale, shareStatus)}</button><button className="primary-button" onClick={exportData}><Icon name="download" size={15} />{t(locale, 'action.export')}</button></div>
+        <div className="header-actions"><button className="ghost-button language-button" onClick={() => updateFilters({ language: locale === 'zh' ? 'en' : 'zh' })}>{t(locale, 'language.switch')}</button><button className="ghost-button theme-button" aria-pressed={theme === 'light'} aria-label={t(locale, theme === 'dark' ? 'theme.toLight' : 'theme.toDark')} onClick={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={15} />{t(locale, theme === 'dark' ? 'theme.toLight' : 'theme.toDark')}</button><button className="ghost-button" onClick={share}><Icon name="share" size={15} />{t(locale, shareStatus)}</button><button className="primary-button" onClick={exportData}><Icon name="download" size={15} />{t(locale, 'action.export')}</button></div>
       </header>
       <nav className="view-tabs" aria-label={t(locale, 'nav.overview')}>{[['all', 'nav.overview'], ['cases', 'nav.cases'], ['events', 'nav.events'], ['coverage', 'nav.coverage']].map(([value, label]) => <button key={value} className={filters.view === value ? 'tab-active' : ''} onClick={() => updateFilters({ view: value as FilterState['view'], caseId: '' })}>{t(locale, label)}{value === 'coverage' && <span className="tab-alert">{snapshot.conflicts.filter((item) => item.status === 'open').length}</span>}</button>)}</nav>
       <FilterBar snapshot={snapshot} filters={filters} onChange={updateFilters} onClear={resetFilters} />
